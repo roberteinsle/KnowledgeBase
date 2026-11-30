@@ -14,9 +14,7 @@ RUN npm run build
 FROM serversideup/php:${PHP_VERSION}-cli-alpine AS vendor
 # Same extensions as the runtime, so Composer's platform check stays real (Filament needs intl).
 USER root
-# Patched Alpine packages (e.g. libxml2) even when the base image lags behind
-RUN apk upgrade --no-cache \
-    && install-php-extensions intl gd zip bcmath exif pdo_pgsql
+RUN install-php-extensions intl gd zip bcmath exif pdo_pgsql
 WORKDIR /app
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-interaction
