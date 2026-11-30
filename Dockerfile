@@ -38,7 +38,9 @@ ENV AUTORUN_ENABLED=true \
     NGINX_CLIENT_MAX_BODY_SIZE=30M
 
 USER root
-RUN install-php-extensions intl gd zip bcmath exif pdo_pgsql
+# Patched Alpine packages (e.g. libxml2) even when the base image lags behind
+RUN apk upgrade --no-cache \
+    && install-php-extensions intl gd zip bcmath exif pdo_pgsql
 # Legt fehlende storage-Ordner im Volume an, bevor AUTORUN läuft
 COPY --chmod=755 docker/entrypoint.d/40-storage.sh /etc/entrypoint.d/40-storage.sh
 COPY --chmod=755 docker/entrypoint.d/45-passport-keys.sh /etc/entrypoint.d/45-passport-keys.sh
