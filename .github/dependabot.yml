@@ -9,6 +9,10 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      tiptap:                            # Tiptap packages pin each other exactly; single bumps fail npm ci
+        patterns:
+          - "@tiptap/*"
 
   - package-ecosystem: "docker"          # Dockerfile
     directory: "/"
