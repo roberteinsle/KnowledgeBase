@@ -27,6 +27,6 @@
         "@tiptap/pm": "^3.35.1",
         "@tiptap/starter-kit": "^3.35.1",
         "@tiptap/suggestion": "^3.35.1",
-        "alpinejs": "^3.17.5"
+        "alpinejs": "^3.17.6"
     }
 }
