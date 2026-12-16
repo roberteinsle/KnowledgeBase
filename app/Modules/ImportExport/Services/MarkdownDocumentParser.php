@@ -69,7 +69,7 @@ final class MarkdownDocumentParser
 
         foreach (explode("\n", $m[1]) as $line) {
             if (preg_match('/^\s*-\s+(.*)$/', $line, $item) === 1 && $currentKey !== null) {
-                $meta[$currentKey] = [...(array) ($meta[$currentKey] ?? []), $this->scalar($item[1])];
+                $meta[$currentKey] = [...(array) $meta[$currentKey], $this->scalar($item[1])];
 
                 continue;
             }
