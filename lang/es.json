@@ -1,6 +1,7 @@
 {
     "(and :count more error)": "(y :count error más)",
     "(and :count more errors)": "(y :count error más)|(y :count errores más)|(y :count errores más)",
+    ":added lines added, :removed lines removed": ":added líneas añadidas, :removed líneas eliminadas",
     ":admins administrators · :inactive deactivated": ":admins administradores · :inactive desactivados",
     ":app wants to access your knowledge base": ":app quiere acceder a tu base de conocimiento",
     ":count changes in the last 7 days · :trash in the trash": ":count cambios en los últimos 7 días · :trash en la papelera",
@@ -177,6 +178,7 @@
     "File storage": "Almacenamiento de archivos",
     "File upload": "Subir archivo",
     "Files": "Archivos",
+    "First version": "Primera versión",
     "Forbidden": "Prohibido",
     "Found": "Encontrado",
     "Gateway Timeout": "Tiempo de espera de puerta de enlace",
@@ -232,6 +234,7 @@
     "Later": "Más tarde",
     "Length Required": "Longitud requerida",
     "Like": "Me gusta",
+    "lines": "líneas",
     "Link": "Enlace",
     "link": "enlace",
     "Link copied": "Enlace copiado",

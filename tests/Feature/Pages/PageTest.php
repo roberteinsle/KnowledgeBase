@@ -74,6 +74,41 @@ it('shows a diff between versions', function () {
         ->assertOk()->assertSee('Zeile alt')->assertSee('Zeile neu');
 });
 
+it('shows the number of changed lines in the version history', function () {
+    $page = page($this->space, ['title' => 'A', 'content' => "eins\nzwei"]);
+    $this->actingAs($this->editor)->put(route('pages.update', $page), ['title' => 'A', 'content' => "eins\nzwei\ndrei\nvier", 'version' => 1]);
+    $this->actingAs($this->editor)->put(route('pages.update', $page), ['title' => 'A', 'content' => "eins\nneu\ndrei", 'version' => 2]);
+
+    $this->actingAs($this->editor)->get(route('pages.versions', $page))
+        ->assertOk()
+        ->assertSeeInOrder([
+            __(':added lines added, :removed lines removed', ['added' => 1, 'removed' => 2]),
+            __(':added lines added, :removed lines removed', ['added' => 2, 'removed' => 0]),
+            __('First version'),
+        ]);
+});
+
+it('compares the last version of a history page with the next page', function () {
+    $page = page($this->space, ['title' => 'A', 'content' => 'Zeile 1']);
+    foreach (range(2, 31) as $number) {
+        $page->versions()->create(['version' => $number, 'title' => 'A', 'content' => "Zeile {$number}", 'user_id' => $this->editor->id]);
+    }
+
+    $this->actingAs($this->editor)->get(route('pages.versions', $page))
+        ->assertOk()
+        ->assertViewHas('changes', fn (array $changes) => count($changes) === 30 && $changes[2] === ['added' => 1, 'removed' => 1])
+        ->assertDontSee(__('First version'));
+    $this->actingAs($this->editor)->get(route('pages.versions', $page).'?page=2')->assertSee(__('First version'));
+});
+
+it('does not show the version history without access to the space', function () {
+    $page = page($this->space, ['title' => 'A', 'content' => 'geheim']);
+
+    $response = $this->actingAs(member())->get(route('pages.versions', $page));
+
+    expect($response->status())->toBeIn([403, 404]);
+});
+
 it('nests sub-pages and shows breadcrumbs', function () {
     $parent = page($this->space, ['title' => 'Eltern']);
     $child = page($this->space, ['title' => 'Kind'], $parent);

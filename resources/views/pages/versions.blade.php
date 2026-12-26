@@ -8,7 +8,14 @@
                 <a href="{{ route('pages.versions.show', [$page, $version->version]) }}" class="min-w-0">
                     <span class="font-medium text-indigo-700">{{ __('Version :version', ['version' => $version->version]) }}</span>
                     @if ($version->version === $page->version) <span class="ml-2 rounded bg-green-50 px-1.5 py-0.5 text-xs text-green-700">{{ __('current') }}</span> @endif
-                    <span class="block text-sm text-slate-500">{{ \App\Core\Support\Dates::display($version->created_at) }} · {{ $version->user?->name ?? __('unknown') }}</span>
+                    <span class="block text-sm text-slate-500">{{ \App\Core\Support\Dates::display($version->created_at) }} · {{ $version->user?->name ?? __('unknown') }} ·
+                        @if ($change = $changes[$version->version])
+                            <span class="whitespace-nowrap" aria-hidden="true"><span class="text-green-700">+{{ $change['added'] }}</span> / <span class="text-red-700">−{{ $change['removed'] }}</span> {{ __('lines') }}</span>
+                            <span class="sr-only">{{ __(':added lines added, :removed lines removed', $change) }}</span>
+                        @else
+                            {{ __('First version') }}
+                        @endif
+                    </span>
                 </a>
                 @if ($version->version !== $page->version)
                     @can('update', $page)

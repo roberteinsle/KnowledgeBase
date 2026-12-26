@@ -1,6 +1,7 @@
 {
     "(and :count more error)": "(and :count more error)",
     "(and :count more errors)": "(and :count more error)|(and :count more errors)|(and :count more errors)",
+    ":added lines added, :removed lines removed": ":added lines added, :removed lines removed",
     ":admins administrators · :inactive deactivated": ":admins administrators · :inactive deactivated",
     ":app wants to access your knowledge base": ":app wants to access your knowledge base",
     ":count changes in the last 7 days · :trash in the trash": ":count changes in the last 7 days · :trash in the trash",
@@ -177,6 +178,7 @@
     "File storage": "File storage",
     "File upload": "File upload",
     "Files": "Files",
+    "First version": "First version",
     "Forbidden": "Forbidden",
     "Found": "Found",
     "Gateway Timeout": "Gateway Timeout",
@@ -232,6 +234,7 @@
     "Later": "Later",
     "Length Required": "Length Required",
     "Like": "Like",
+    "lines": "lines",
     "Link": "Link",
     "link": "link",
     "Link copied": "Link copied",
