@@ -1,0 +1,39 @@
+# .github/workflows/wiki.yml
+# Erzeugt das GitHub-Wiki aus handbuch/, sobald sich dort auf main etwas ändert.
+name: Wiki
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'handbuch/**'
+      - 'scripts/build-wiki.py'
+      - '.github/workflows/wiki.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write   # gilt auch für das Wiki-Repository
+
+concurrency:
+  group: wiki
+
+jobs:
+  wiki:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Das Skript klont das Wiki in ein eigenes Verzeichnis, deshalb die Zugangsdaten global.
+      # Das Token bleibt in der Umgebungsvariable und steht weder in der URL noch in der Git-Konfiguration.
+      - name: Wiki erzeugen und pushen
+        env:
+          WIKI_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config --global credential.https://github.com.helper '!f() { echo username=x-access-token; echo "password=$WIKI_TOKEN"; }; f'
+          python3 scripts/build-wiki.py --push

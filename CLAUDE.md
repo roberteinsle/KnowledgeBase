@@ -18,7 +18,7 @@ The shared standards above apply in full. This file only lists what this project
 - Deploy: automatic via webhook (`AUTO_DEPLOY=true`); every push to `main` tags the image `latest` and `sha-<commit>`
 - Queue and scheduler: none (`QUEUE_CONNECTION=sync`)
 - Documentation language: **English** for `handbuch/`, the wiki, `README.md` and this file
-- Wiki: `scripts/build-wiki.py --push` writes `handbuch/` to `<origin>.wiki.git`
+- Wiki: `.github/workflows/wiki.yml` runs `scripts/build-wiki.py --push` whenever `handbuch/` changes on `main` (also startable by hand); it writes to `<origin>.wiki.git`. Cloud sessions cannot push to the wiki themselves
 
 ## Commands
 
