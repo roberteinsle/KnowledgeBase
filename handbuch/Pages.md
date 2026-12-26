@@ -94,7 +94,7 @@ Labels group pages across spaces. Enter them comma-separated in the **Labels** f
 
 Every save with a changed title or content creates a new version.
 
-- **⋮ → Version history** lists all versions with date and author.
+- **⋮ → Version history** lists all versions with date, author and the number of added and removed lines compared to the previous version (e.g. "+12 / −3 lines"; a changed line counts as one removed and one added).
 - A version shows the **changes** compared to the previous version (green added, red removed) and the content.
 - **Restore** makes an old version the new current version – the previous one stays in the history.
 

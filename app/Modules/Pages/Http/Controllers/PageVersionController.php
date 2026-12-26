@@ -14,14 +14,26 @@ use Illuminate\View\View;
 
 class PageVersionController
 {
-    public function index(Page $page): View
+    public function index(Page $page, VersionDiff $diff): View
     {
         Gate::authorize('view', $page);
+
+        $versions = $page->versions()->with('user')->paginate(30);
+
+        // Newest first: each version is compared with the next row, the last row with the first one of the next page.
+        $rows = collect($versions->items());
+        $older = $rows->isEmpty() ? null : $page->versions()->where('version', '<', $rows->last()->version)->first();
+        $changes = [];
+        foreach ($rows as $i => $version) {
+            $previous = $rows->get($i + 1) ?? $older;
+            $changes[$version->version] = $previous ? $diff->counts($previous, $version) : null;
+        }
 
         return view('pages.versions', [
             'page' => $page,
             'space' => $page->space,
-            'versions' => $page->versions()->with('user')->paginate(30),
+            'versions' => $versions,
+            'changes' => $changes,
         ]);
     }
 
@@ -37,10 +49,7 @@ class PageVersionController
             'space' => $page->space,
             'version' => $current,
             'previous' => $previous,
-            'diff' => $diff->lines(
-                ($previous->title ?? '')."\n\n".($previous->content ?? ''),
-                $current->title."\n\n".$current->content,
-            ),
+            'diff' => $diff->between($previous, $current),
             'html' => $markdown->toHtml($current->content),
         ]);
     }
