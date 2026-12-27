@@ -98,6 +98,8 @@ class AuthServiceProvider extends ServiceProvider
             return [
                 Limit::perMinutes(15, 5)->by('ml-email:'.hash('sha256', $email)),
                 Limit::perHour(30)->by('ml-ip:'.$request->ip()),
+                // No daily limit per address: strangers could lock somebody out for a whole day.
+                Limit::perDay(100)->by('ml-ip-day:'.$request->ip()),
             ];
         });
 

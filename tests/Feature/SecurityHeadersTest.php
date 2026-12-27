@@ -71,3 +71,22 @@ it('cannot evade the sign-in link limit with a forged X-Forwarded-For', function
     $this->withServerVariables(['REMOTE_ADDR' => '198.51.100.8', 'HTTP_X_FORWARDED_FOR' => '203.0.113.200'])
         ->post('/login/link', ['email' => 'person32@example.com'])->assertRedirect('/login');
 });
+
+it('limits sign-in link requests per IP and day', function () {
+    $request = fn (int $i, string $ip = '198.51.100.7') => $this->withServerVariables(['REMOTE_ADDR' => $ip])
+        ->post('/login/link', ['email' => "person$i@example.com"]);
+
+    // 25 per hour stay below the hourly limit of 30.
+    foreach (range(1, 100) as $i) {
+        $request($i)->assertRedirect('/login');
+        if ($i % 25 === 0) {
+            $this->travel(61)->minutes();
+        }
+    }
+
+    $request(101)->assertTooManyRequests();
+    $request(102, '198.51.100.8')->assertRedirect('/login');
+
+    $this->travel(1)->days();
+    $request(103)->assertRedirect('/login');
+});
