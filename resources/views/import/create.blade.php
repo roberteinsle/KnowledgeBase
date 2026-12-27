@@ -10,26 +10,28 @@
 
         <div>
             <label for="parent_id" class="label">{{ __('Import into') }}</label>
-            <select id="parent_id" name="parent_id" class="input">
+            <select id="parent_id" name="parent_id" class="input" data-searchable data-search-placeholder="{{ __('Search pages') }}" data-search-empty="{{ __('No matching page.') }}" @if ($errors->has('parent_id') || $errors->has('parent_id.*')) aria-invalid="true" aria-describedby="parent_id-error" @endif>
                 <option value="">{{ __('Top level of :space', ['space' => $space->name]) }}</option>
                 @foreach ($targets as $target)
                     <option value="{{ $target['id'] }}" @selected((int) old('parent_id', $selectedParent) === $target['id'])>{{ str_repeat('— ', $target['depth']) }}{{ $target['title'] }}</option>
                 @endforeach
             </select>
+            <x-field-error name="parent_id" />
         </div>
 
         <fieldset>
             <legend class="label">{{ __('Source') }}</legend>
             <div class="flex flex-wrap gap-4 text-sm">
-                <label class="flex items-center gap-2"><input type="radio" name="mode" value="file" x-model="mode" @checked(old('mode', 'file') === 'file')> {{ __('File upload') }}</label>
-                <label class="flex items-center gap-2"><input type="radio" name="mode" value="paste" x-model="mode" @checked(old('mode') === 'paste')> {{ __('Paste text') }}</label>
+                <label class="tap-row flex items-center gap-2"><input type="radio" name="mode" value="file" x-model="mode" @checked(old('mode', 'file') === 'file')> {{ __('File upload') }}</label>
+                <label class="tap-row flex items-center gap-2"><input type="radio" name="mode" value="paste" x-model="mode" @checked(old('mode') === 'paste')> {{ __('Paste text') }}</label>
             </div>
         </fieldset>
 
         <div x-show="mode === 'file'" class="card space-y-2">
             <label for="file" class="label">{{ __('File') }}</label>
-            <input id="file" name="file" type="file" accept="{{ collect($extensions)->map(fn ($e) => '.'.$e)->implode(',') }}"
-                   class="text-sm file:mr-3 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:text-sm">
+            <input id="file" name="file" type="file" accept="{{ collect($extensions)->map(fn ($e) => '.'.$e)->implode(',') }}" @if ($errors->has('file') || $errors->has('file.*')) aria-invalid="true" aria-describedby="file-error" @endif
+                   class="tap-row text-sm file:mr-3 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:text-sm">
+            <x-field-error name="file" />
             <ul class="list-disc pl-5 text-xs text-slate-500">
                 @foreach ($importers as $importer)
                     <li>{{ __($importer->label()) }}: {{ collect($importer->extensions())->map(fn ($e) => '.'.$e)->implode(', ') }}</li>
@@ -42,11 +44,13 @@
             <div>
                 <label for="title" class="label">{{ __('Title (optional)') }}</label>
                 <input id="title" name="title" type="text" maxlength="255" value="{{ old('title') }}" class="input"
-                       placeholder="{{ __('Taken from the first heading if empty') }}">
+                       placeholder="{{ __('Taken from the first heading if empty') }}" @if ($errors->has('title') || $errors->has('title.*')) aria-invalid="true" aria-describedby="title-error" @endif>
+                <x-field-error name="title" />
             </div>
             <div>
                 <label for="markdown" class="label">{{ __('Markdown') }}</label>
-                <textarea id="markdown" name="markdown" rows="16" maxlength="{{ config('knowledgebase.import.max_paste_chars') }}" class="input font-mono">{{ old('markdown') }}</textarea>
+                <textarea id="markdown" name="markdown" rows="16" maxlength="{{ config('knowledgebase.import.max_paste_chars') }}" class="input font-mono" @if ($errors->has('markdown') || $errors->has('markdown.*')) aria-invalid="true" aria-describedby="markdown-error" @endif>{{ old('markdown') }}</textarea>
+                <x-field-error name="markdown" />
             </div>
         </div>
 

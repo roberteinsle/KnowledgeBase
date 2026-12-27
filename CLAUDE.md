@@ -78,6 +78,12 @@ Modules: `Workspace` (settings, users, home page), `Auth` (magic link, passkeys,
 - The CSP is only sent outside `local`, so the dev server does not show CSP problems – check uploads and new frontend libraries against the production image (`docker build` + run) before shipping.
 - Test data and examples only with invented names; never take names from screenshots or real systems.
 
+**Forms and touch (resources/js):**
+- `forms.js` handles every form in the frontend: `data-confirm` (question, up to the first "?" is the heading) with `data-confirm-action` (button label naming the action) and `data-confirm-danger` opens the app's own dialog (`confirm-dialog.js`), never `window.confirm`. POST forms are locked and show "Please wait …" (`data-busy-label` overrides it) so a second tap cannot submit twice.
+- Validation errors belong at the field: `<x-field-error name="…" />` plus `aria-invalid`/`aria-describedby` on the field. `<x-flash>` only shows errors no field on the page has shown.
+- Long selects: `data-searchable` turns a `<select>` with more than 8 options into a searchable field (`searchable-select.js`).
+- The `touch:` variant (coarse pointer or below 48rem) gives tap areas of at least 44 px (`btn`, `input`, `tap`, `tap-row`) and 16 px text in fields. Inline editing is off on touch screens.
+
 **MCP / OAuth:**
 - `/mcp` (laravel/mcp, `KnowledgebaseServer` takes its tools from the `McpToolRegistry`) behind `auth:api` (Passport), `EnsureActiveTokenUser` and `throttle:mcp`. Tools act as `$request->user()` and must check permissions with the module services/`SpaceAccess`; foreign or invisible content is reported as "not found". Write through the module services (`PageWriter`, `PageService`, `SpaceService`) so versions and the activity log stay intact.
 - OAuth: Passport with dynamic client registration (`Mcp::oauthRoutes()` under `throttle:oauth`), PKCE, access tokens 1 h, refresh 30 days, consent view `mcp.authorize`. Callback origins are limited by `MCP_REDIRECT_DOMAINS` (config `mcp.redirect_domains`) – never `*`. The CSP adds the validated callback origin to `form-action` on the consent page only (browsers apply form-action to the redirect after approval).

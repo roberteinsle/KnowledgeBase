@@ -9,15 +9,16 @@
                 <form method="post" action="{{ route('account.avatar.store') }}" enctype="multipart/form-data" class="flex flex-wrap items-center gap-2">
                     @csrf
                     <label for="avatar" class="sr-only">{{ __('Profile picture') }}</label>
-                    <input id="avatar" name="avatar" type="file" required accept="image/png,image/jpeg,image/webp,image/gif"
-                           class="text-sm file:mr-3 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:text-sm">
+                    <input id="avatar" name="avatar" type="file" required accept="image/png,image/jpeg,image/webp,image/gif" @if ($errors->has('avatar') || $errors->has('avatar.*')) aria-invalid="true" aria-describedby="avatar-error" @endif
+                           class="tap-row text-sm file:mr-3 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:text-sm">
                     <button type="submit" class="btn-secondary"><x-kb-icon name="upload" class="size-4" /> {{ __('Upload') }}</button>
                 </form>
+                <x-field-error name="avatar" />
                 <p class="text-xs text-slate-500">{{ __('PNG, JPG, WebP or GIF, at most 1 MB. Without a picture your initials are shown.') }}</p>
                 @if ($user->avatar_path)
-                    <form method="post" action="{{ route('account.avatar.destroy') }}" data-confirm="{{ __('Remove the profile picture?') }}">
+                    <form method="post" action="{{ route('account.avatar.destroy') }}" data-confirm="{{ __('Remove the profile picture?') }}" data-confirm-action="{{ __('Remove picture') }}" data-confirm-danger>
                         @csrf @method('DELETE')
-                        <button type="submit" class="text-sm text-red-700 hover:underline">{{ __('Remove picture') }}</button>
+                        <button type="submit" class="tap text-sm text-red-700 hover:underline">{{ __('Remove picture') }}</button>
                     </form>
                 @endif
             </div>
@@ -27,7 +28,8 @@
         @csrf @method('PUT')
         <div>
             <label for="name" class="label">{{ __('Name') }}</label>
-            <input id="name" name="name" type="text" required maxlength="255" value="{{ old('name', $user->name) }}" class="input" autocomplete="name">
+            <input id="name" name="name" type="text" required maxlength="255" value="{{ old('name', $user->name) }}" class="input" autocomplete="name" @if ($errors->has('name') || $errors->has('name.*')) aria-invalid="true" aria-describedby="name-error" @endif>
+            <x-field-error name="name" />
         </div>
         <div>
             <span class="label">{{ __('E-mail address') }}</span>
@@ -36,12 +38,13 @@
         </div>
         <div>
             <label for="locale" class="label">{{ __('Language') }}</label>
-            <select id="locale" name="locale" class="input">
+            <select id="locale" name="locale" class="input" @if ($errors->has('locale') || $errors->has('locale.*')) aria-invalid="true" aria-describedby="locale-error" @endif>
                 <option value="">{{ __('Workspace default') }}</option>
                 @foreach (\App\Core\Support\Locales::all() as $code => $name)
                     <option value="{{ $code }}" @selected(old('locale', $user->locale) === $code)>{{ $name }}</option>
                 @endforeach
             </select>
+            <x-field-error name="locale" />
         </div>
         <button type="submit" class="btn-primary">{{ __('Save') }}</button>
     </form>
@@ -50,5 +53,5 @@
         {{ $section }}
     @endforeach
 
-    <p class="mt-6 text-sm"><a href="{{ route('account.security') }}" class="text-indigo-700 hover:underline">{{ __('Passkeys and two-factor authentication') }} →</a></p>
+    <p class="mt-6 text-sm"><a href="{{ route('account.security') }}" class="tap text-indigo-700 hover:underline">{{ __('Passkeys and two-factor authentication') }} →</a></p>
 </x-layouts.app>

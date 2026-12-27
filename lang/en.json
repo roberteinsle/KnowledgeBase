@@ -594,5 +594,10 @@
     "Your sign-in link for :name": "Your sign-in link for :name",
     "Your spaces": "Your spaces",
     "ZIP archive with Markdown files (Obsidian, Notion, export)": "ZIP archive with Markdown files (Obsidian, Notion, export)",
-    "{1} One page imported.|[2,*] :count pages imported.": "{1} One page imported.|[2,*] :count pages imported."
+    "{1} One page imported.|[2,*] :count pages imported.": "{1} One page imported.|[2,*] :count pages imported.",
+    "Please wait …": "Please wait …",
+    "Please choose a file.": "Please choose a file.",
+    "Please paste some Markdown.": "Please paste some Markdown.",
+    "Search pages": "Search pages",
+    "No matching page.": "No matching page."
 }

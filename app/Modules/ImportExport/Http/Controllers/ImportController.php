@@ -38,6 +38,11 @@ class ImportController
             'file' => ['required_if:mode,file', 'nullable', 'file', 'max:'.$config['max_kb'], 'extensions:'.implode(',', $importers->extensions())],
             'title' => ['nullable', 'string', 'max:255'],
             'markdown' => ['required_if:mode,paste', 'nullable', 'string', 'max:'.$config['max_paste_chars']],
+        ], [
+            'file.required_if' => __('Please choose a file.'),
+            'markdown.required_if' => __('Please paste some Markdown.'),
+        ], [
+            'file' => __('File'),
         ]);
 
         $parent = isset($data['parent_id'])

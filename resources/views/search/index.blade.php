@@ -21,7 +21,7 @@
                 <ul class="space-y-3">
                     @foreach ($group['results'] as $result)
                         <li class="card">
-                            <a href="{{ $result->url }}" class="font-medium text-indigo-700 hover:underline">{{ $result->title }}</a>
+                            <a href="{{ $result->url }}" class="touch:-my-3 touch:inline-block touch:py-3 font-medium text-indigo-700 hover:underline">{{ $result->title }}</a>
                             <span class="ml-2 text-xs text-slate-500">{{ $result->context }}</span>
                             @if (trim($result->excerpt) !== '')
                                 {{-- Escape first, then turn the ⟦ ⟧ markers into <mark>. --}}

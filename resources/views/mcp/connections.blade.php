@@ -16,9 +16,9 @@
                         <span class="font-medium">{{ $token->client?->name ?? __('unknown') }}</span>
                         <span class="block text-xs text-slate-500">{{ __('Connected :date', ['date' => \App\Core\Support\Dates::display($token->created_at)]) }}</span>
                     </span>
-                    <form method="post" action="{{ route('mcp.connections.destroy', $token->client_id) }}" data-confirm="{{ __('Revoke access for this app?') }}">
+                    <form method="post" action="{{ route('mcp.connections.destroy', $token->client_id) }}" data-confirm="{{ __('Revoke access for this app?') }}" data-confirm-action="{{ __('Revoke') }}" data-confirm-danger>
                         @csrf @method('DELETE')
-                        <button type="submit" class="text-sm text-red-700 hover:underline">{{ __('Revoke') }}</button>
+                        <button type="submit" class="tap text-sm text-red-700 hover:underline">{{ __('Revoke') }}</button>
                     </form>
                 </li>
             @endforeach

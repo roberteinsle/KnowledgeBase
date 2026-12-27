@@ -20,7 +20,7 @@ With the role **Editor** you can drag pages in the tree:
 - onto the **upper or lower edge** of a page – the page is placed before or after it (a line shows where),
 - onto the **middle** of a page – the page becomes its last sub-page (the target page is highlighted).
 
-Sub-pages move along. A page cannot be dragged into its own sub-pages. On a phone or with the keyboard, use **⋮ → Move** instead.
+Sub-pages move along. A page cannot be dragged into its own sub-pages. On a phone or with the keyboard, use **⋮ → Move** instead; with many pages you can type in the position field to search.
 
 ### Page menu (⋮)
 
@@ -58,6 +58,8 @@ With the role **Editor** you can change a page right where you read it: **click 
 - **Save** or <kbd>Ctrl</kbd>+<kbd>S</kbd> saves (a new version), **Cancel** or <kbd>Esc</kbd> discards the changes.
 - Links, buttons and code copying keep working – a click on them does not start editing. Selecting text to copy it does not start editing either.
 
+On phones and tablets a tap into the text does not start editing, so you can read and scroll safely. Use **Edit** there.
+
 The full editor (**Edit**) is still there for the title, labels and the Markdown source.
 
 ## Writing
@@ -70,6 +72,7 @@ Pages are stored as **Markdown**. This keeps import, export and version comparis
 - **Editor** (on the right of the toolbar) switches to formatted editing without Markdown syntax, with the same **/** block menu as on the page; **Markdown** switches back. Switching alone never changes the content.
 - In the formatted editor Markdown shortcuts work while typing (`# `, `- `, `1. `, `> `, ` ``` `), and pasted Markdown text turns into formatting directly.
 - Without JavaScript a plain Markdown text field appears.
+- On a phone **Save** and **Cancel** stay at the bottom of the screen, above the tab bar.
 - On the page, every code block has a **Copy** button in its top right corner that copies the code to the clipboard.
 
 HTML in the text is not executed for security reasons but shown as text. Links with `javascript:` are removed.

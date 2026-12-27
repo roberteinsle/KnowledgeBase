@@ -19,7 +19,7 @@
                 </a>
                 @if ($version->version !== $page->version)
                     @can('update', $page)
-                        <form method="post" action="{{ route('pages.versions.restore', [$page, $version->version]) }}" data-confirm="{{ __('Restore this version? The current content is kept as an older version.') }}">
+                        <form method="post" action="{{ route('pages.versions.restore', [$page, $version->version]) }}" data-confirm="{{ __('Restore this version? The current content is kept as an older version.') }}" data-confirm-action="{{ __('Restore') }}">
                             @csrf
                             <button type="submit" class="btn-secondary"><x-kb-icon name="restore" class="size-4" /> {{ __('Restore') }}</button>
                         </form>

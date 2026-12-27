@@ -5,7 +5,9 @@
         @csrf
         <div>
             <label for="code" class="label">{{ __('Code') }}</label>
-            <input id="code" name="code" type="text" required maxlength="20" autocomplete="one-time-code" inputmode="numeric" autofocus class="input text-center text-lg tracking-widest">
+            {{-- No numeric keyboard: recovery codes contain letters. --}}
+            <input id="code" name="code" type="text" required maxlength="20" autocomplete="one-time-code" autocapitalize="characters" autocorrect="off" spellcheck="false" autofocus @if ($errors->has('code') || $errors->has('code.*')) aria-invalid="true" aria-describedby="code-error" @endif class="input text-center text-lg tracking-widest">
+            <x-field-error name="code" />
         </div>
         <button type="submit" class="btn-primary w-full">{{ __('Continue') }}</button>
     </form>

@@ -18,9 +18,9 @@
                                 @if ($passkey->last_used_at) · {{ __('last used :date', ['date' => \App\Core\Support\Dates::display($passkey->last_used_at, 'relative')]) }} @endif
                             </span>
                         </span>
-                        <form method="post" action="{{ route('passkey.destroy', $passkey) }}" data-confirm="{{ __('Remove this passkey?') }}">
+                        <form method="post" action="{{ route('passkey.destroy', $passkey) }}" data-confirm="{{ __('Remove this passkey?') }}" data-confirm-action="{{ __('Remove') }}" data-confirm-danger>
                             @csrf @method('DELETE')
-                            <button type="submit" class="text-slate-400 hover:text-red-600" title="{{ __('Remove') }}"><x-kb-icon name="trash" class="size-4" /><span class="sr-only">{{ __('Remove') }}</span></button>
+                            <button type="submit" class="tap text-slate-400 hover:text-red-600" title="{{ __('Remove') }}"><x-kb-icon name="trash" class="size-4" /><span class="sr-only">{{ __('Remove') }}</span></button>
                         </form>
                     </li>
                 @endforeach
@@ -29,8 +29,8 @@
 
         <div data-passkey-register data-confirm-url="{{ route('password.confirm') }}"
              data-error="{{ __('The passkey could not be added.') }}" data-success="{{ __('Passkey added.') }}" hidden>
+            <label for="passkey-name" class="label">{{ __('Name of the passkey') }}</label>
             <div class="flex flex-wrap gap-2">
-                <label for="passkey-name" class="sr-only">{{ __('Name of the passkey') }}</label>
                 <input id="passkey-name" type="text" maxlength="255" class="input max-w-xs" placeholder="{{ __('e.g. Laptop or phone') }}" data-passkey-name>
                 <button type="button" class="btn-primary" data-passkey-register-button><x-kb-icon name="plus" class="size-4" /> {{ __('Add passkey') }}</button>
             </div>
@@ -54,7 +54,7 @@
 
         @if ($user->hasTotp())
             <p class="mb-4 text-sm text-green-700">{{ __('Two-factor authentication is enabled.') }}</p>
-            <form method="post" action="{{ route('account.totp.disable') }}" data-confirm="{{ __('Disable two-factor authentication?') }}">
+            <form method="post" action="{{ route('account.totp.disable') }}" data-confirm="{{ __('Disable two-factor authentication?') }}" data-confirm-action="{{ __('Disable') }}" data-confirm-danger>
                 @csrf @method('DELETE')
                 <button type="submit" class="btn-secondary">{{ __('Disable') }}</button>
             </form>
@@ -63,11 +63,14 @@
                 <p class="text-sm">{{ __('Scan the QR code with your authenticator app, then enter the code it shows.') }}</p>
                 <div class="inline-block rounded-md border border-slate-200 bg-white p-2">{!! $qrCode !!}</div>
                 <p class="text-xs text-slate-500">{{ __('Or enter this key manually:') }} <code class="break-all font-mono">{{ $setupSecret }}</code></p>
-                <form method="post" action="{{ route('account.totp.confirm') }}" class="flex flex-wrap gap-2">
+                <form method="post" action="{{ route('account.totp.confirm') }}" >
                     @csrf
-                    <label for="code" class="sr-only">{{ __('Code') }}</label>
-                    <input id="code" name="code" type="text" required maxlength="20" inputmode="numeric" autocomplete="one-time-code" class="input max-w-40">
+                    <label for="code" class="label">{{ __('Code') }}</label>
+                    <div class="flex flex-wrap gap-2">
+                    <input id="code" name="code" type="text" required maxlength="20" inputmode="numeric" autocomplete="one-time-code" @if ($errors->has('code') || $errors->has('code.*')) aria-invalid="true" aria-describedby="code-error" @endif class="input max-w-40">
                     <button type="submit" class="btn-primary">{{ __('Enable') }}</button>
+                    </div>
+                    <x-field-error name="code" />
                 </form>
             </div>
         @else
