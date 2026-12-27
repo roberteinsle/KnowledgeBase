@@ -74,7 +74,7 @@ If you run the app **without** Cloudflare in front, set `TRUSTED_PROXY=local`; o
 | What | Limit |
 |---|---|
 | All pages | 180 requests per minute per user or IP |
-| Requesting a sign-in link | 5 per address in 15 minutes, 30 per IP per hour |
+| Requesting a sign-in link | 5 per address in 15 minutes, 30 per IP per hour, 100 per IP per day |
 | Redeeming a sign-in link | 10 per IP per minute |
 | Two-factor code | 5 per minute per sign-in, 20 per IP |
 | Passkey endpoints | 10 per minute |
