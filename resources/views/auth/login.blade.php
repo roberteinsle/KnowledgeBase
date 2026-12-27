@@ -16,7 +16,8 @@
         <div>
             <label for="email" class="label">{{ __('E-mail address') }}</label>
             <input id="email" name="email" type="email" required maxlength="255" autocomplete="email webauthn"
-                   value="{{ old('email') }}" class="input" inputmode="email">
+                   value="{{ old('email') }}" class="input" inputmode="email" @if ($errors->has('email') || $errors->has('email.*')) aria-invalid="true" aria-describedby="email-error" @endif>
+            <x-field-error name="email" />
         </div>
         <button type="submit" class="btn-secondary w-full"><x-kb-icon name="mail" class="size-4" /> {{ __('Send sign-in link') }}</button>
         <p class="text-center text-xs text-slate-500">{{ __('We will e-mail you a link that is valid for :minutes minutes.', ['minutes' => config('knowledgebase.magic_link.ttl_minutes')]) }}</p>

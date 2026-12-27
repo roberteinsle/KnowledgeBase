@@ -1,29 +1,30 @@
 <x-layouts.app :title="$page->title">
     <nav aria-label="{{ __('Breadcrumb') }}" class="mb-3 flex flex-wrap items-center gap-1 text-sm text-slate-500">
-        <a href="{{ route('spaces.show', $space) }}" class="hover:text-indigo-700">{{ $space->name }}</a>
+        <a href="{{ route('spaces.show', $space) }}" class="tap hover:text-indigo-700">{{ $space->name }}</a>
         @foreach ($ancestors as $ancestor)
             <x-kb-icon name="chevron-right" class="size-3.5" />
-            <a href="{{ \App\Modules\Pages\Support\PageUrl::to($space->slug, $ancestor->id, $ancestor->title) }}" class="hover:text-indigo-700">{{ $ancestor->title }}</a>
+            <a href="{{ \App\Modules\Pages\Support\PageUrl::to($space->slug, $ancestor->id, $ancestor->title) }}" class="tap hover:text-indigo-700">{{ $ancestor->title }}</a>
         @endforeach
     </nav>
 
     <div class="mb-2 flex flex-wrap items-start justify-between gap-3">
         <h1 class="flex min-w-0 items-center gap-2 break-words text-3xl font-semibold">{{ $page->title }}@if ($isFavorite)<x-kb-icon name="star" class="size-5 shrink-0 fill-amber-400 text-amber-500" /><span class="sr-only">{{ __('Favorite') }}</span>@endif</h1>
+        {{-- On phones the menu opens as a panel above the tab bar: next to the button it would stick out of the screen. --}}
         <div class="flex flex-wrap items-center gap-2">
             @can('update', $page)
                 <a href="{{ route('pages.edit', $page) }}" class="btn-primary"><x-kb-icon name="pencil" class="size-4" /> {{ __('Edit') }}</a>
             @endcan
-            <div class="relative" x-data="{ open: false }" @keydown.escape="open = false">
+            <div class="md:relative" x-data="{ open: false }" @keydown.escape="open = false">
                 <button type="button" class="btn-secondary" @click="open = !open" :aria-expanded="open" aria-haspopup="menu">{{ __('More') }} <x-kb-icon name="chevron-down" class="size-4" /></button>
-                <div x-cloak x-show="open" @click.outside="open = false" role="menu" class="absolute right-0 z-20 mt-2 w-72 rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
+                <div x-cloak x-show="open" @click.outside="open = false" role="menu" class="fixed inset-x-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-20 max-h-[calc(100dvh-9rem)] overflow-y-auto md:absolute md:inset-x-auto md:bottom-auto md:right-0 md:mt-2 md:max-h-none md:w-72 rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
                     @can('update', $page)
-                        <a role="menuitem" href="{{ route('pages.create', [$space, 'parent' => $page->id]) }}" class="flex items-center gap-2 px-4 py-2 text-sm hover:bg-slate-50"><x-kb-icon name="plus" class="size-4 text-slate-500" /> {{ __('New sub-page') }}</a>
-                        <a role="menuitem" href="{{ route('import.create', [$space, 'parent' => $page->id]) }}" class="flex items-center gap-2 px-4 py-2 text-sm hover:bg-slate-50"><x-kb-icon name="upload" class="size-4 text-slate-500" /> {{ __('Import below this page') }}</a>
+                        <a role="menuitem" href="{{ route('pages.create', [$space, 'parent' => $page->id]) }}" class="tap-row flex items-center gap-2 px-4 py-2 text-sm hover:bg-slate-50"><x-kb-icon name="plus" class="size-4 text-slate-500" /> {{ __('New sub-page') }}</a>
+                        <a role="menuitem" href="{{ route('import.create', [$space, 'parent' => $page->id]) }}" class="tap-row flex items-center gap-2 px-4 py-2 text-sm hover:bg-slate-50"><x-kb-icon name="upload" class="size-4 text-slate-500" /> {{ __('Import below this page') }}</a>
                     @endcan
                     {{-- Same entries as the "⋮" menu in the tree (MenuRegistry "page"). --}}
                     @foreach ($menu as $item)
                         @php($url = $item->urlFor($page->id))
-                        @php($classes = 'flex w-full items-center gap-2 px-4 py-2 text-left text-sm '.($item->danger ? 'text-red-700 hover:bg-red-50' : 'hover:bg-slate-50'))
+                        @php($classes = 'tap-row flex w-full items-center gap-2 px-4 py-2 text-left text-sm '.($item->danger ? 'text-red-700 hover:bg-red-50' : 'hover:bg-slate-50'))
                         @if ($item->danger) <div class="my-1 border-t border-slate-100"></div> @endif
                         @if ($item->kind === \App\Core\Navigation\MenuItem::COPY)
                             <button type="button" role="menuitem" class="{{ $classes }}" x-data="{ done: false }"
@@ -38,7 +39,7 @@
                                 <span x-text="done ? @js(__('Content copied')) : @js(__($item->label))">{{ __($item->label) }}</span>
                             </button>
                         @elseif (in_array($item->kind, [\App\Core\Navigation\MenuItem::POST, \App\Core\Navigation\MenuItem::DELETE], true))
-                            <form method="post" action="{{ $url }}" @if ($item->confirm) data-confirm="{{ __($item->confirm) }}" @endif>
+                            <form method="post" action="{{ $url }}" @if ($item->confirm) data-confirm="{{ __($item->confirm) }}" data-confirm-action="{{ __($item->label) }}" @if ($item->danger) data-confirm-danger @endif @endif>
                                 @csrf
                                 @if ($item->kind === \App\Core\Navigation\MenuItem::DELETE) @method('DELETE') @endif
                                 <button type="submit" role="menuitem" class="{{ $classes }}">
@@ -69,7 +70,7 @@
     @if ($page->labels->isNotEmpty())
         <ul class="mb-6 flex flex-wrap gap-2" aria-label="{{ __('Labels') }}">
             @foreach ($page->labels as $label)
-                <li><a href="{{ route('labels.show', $label) }}" class="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100"><x-kb-icon name="tag" class="size-3" /> {{ $label->name }}</a></li>
+                <li><a href="{{ route('labels.show', $label) }}" class="tap-row inline-flex items-center gap-1 rounded-full touch:px-3.5 bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100"><x-kb-icon name="tag" class="size-3" /> {{ $label->name }}</a></li>
             @endforeach
         </ul>
     @endif
@@ -83,7 +84,7 @@
                 <button type="button" class="btn-primary" data-inline-save>{{ __('Save') }}</button>
             </div>
         </div>
-        <p data-inline-hint class="mb-3 hidden text-xs text-slate-400 md:block">{{ __('Click into the text to edit it directly – type / for blocks.') }}</p>
+        <p data-inline-hint class="mb-3 hidden text-xs text-slate-400 md:block touch:hidden">{{ __('Click into the text to edit it directly – type / for blocks.') }}</p>
     @endcan
 
     <div class="flex gap-10">
@@ -102,6 +103,7 @@
                  data-msg-conflict="{{ __('This page was changed by someone else while you were editing. Copy your changes, reload and try again.') }}"
                  data-msg-error="{{ __('The page could not be saved.') }}"
                  data-msg-discard="{{ __('Discard your changes?') }}"
+                 data-label-discard="{{ __('Discard') }}"
              @endcan class="min-w-0 flex-1 kb-prose prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-indigo-700 prose-img:rounded-md prose-table:text-sm">
         @if (trim($page->content) === '')
             <p class="text-slate-500">{{ __('This page is empty.') }}</p>
@@ -143,13 +145,13 @@
             <ul class="divide-y divide-slate-100 rounded-lg border border-slate-200 bg-white">
                 @foreach ($page->attachments as $attachment)
                     <li class="flex items-center justify-between gap-3 px-4 py-2 text-sm">
-                        <a href="{{ $attachment->url() }}" class="min-w-0 truncate text-indigo-700 hover:underline">{{ $attachment->original_name }}</a>
+                        <a href="{{ $attachment->url() }}" class="min-w-0 truncate touch:py-3 text-indigo-700 hover:underline">{{ $attachment->original_name }}</a>
                         <span class="flex shrink-0 items-center gap-3 text-xs text-slate-500">
                             {{ \Illuminate\Support\Number::fileSize($attachment->size) }}
                             @can('update', $page)
-                                <form method="post" action="{{ route('attachments.destroy', $attachment) }}" data-confirm="{{ __('Delete this attachment?') }}">
+                                <form method="post" action="{{ route('attachments.destroy', $attachment) }}" data-confirm="{{ __('Delete this attachment?') }}" data-confirm-action="{{ __('Delete') }}" data-confirm-danger>
                                     @csrf @method('DELETE')
-                                    <button type="submit" class="text-slate-400 hover:text-red-600" title="{{ __('Delete') }}"><x-kb-icon name="trash" class="size-4" /><span class="sr-only">{{ __('Delete') }}</span></button>
+                                    <button type="submit" class="tap text-slate-400 hover:text-red-600" title="{{ __('Delete') }}"><x-kb-icon name="trash" class="size-4" /><span class="sr-only">{{ __('Delete') }}</span></button>
                                 </form>
                             @endcan
                         </span>
@@ -162,9 +164,10 @@
             <form method="post" action="{{ route('attachments.store', $page) }}" enctype="multipart/form-data" class="mt-3 flex flex-wrap items-center gap-2">
                 @csrf
                 <label for="files" class="sr-only">{{ __('Files') }}</label>
-                <input id="files" name="files[]" type="file" multiple required class="text-sm file:mr-3 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:text-sm">
+                <input id="files" name="files[]" type="file" multiple required @if ($errors->has('files') || $errors->has('files.*')) aria-invalid="true" aria-describedby="files-error" @endif class="tap-row text-sm file:mr-3 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:text-sm">
                 <button type="submit" class="btn-secondary"><x-kb-icon name="upload" class="size-4" /> {{ __('Upload') }}</button>
             </form>
+            <x-field-error name="files" />
         @endcan
     </section>
 </x-layouts.app>

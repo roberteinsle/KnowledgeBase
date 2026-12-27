@@ -13,13 +13,26 @@ const fail = (root, error) => {
 
 const isCancelled = (error) => error?.name === 'NotAllowedError' || error?.name === 'AbortError'
 
+// Locked while the browser dialog is open, so a second tap does not start another one.
+const onClick = (root, selector, action) => {
+    const button = root.querySelector(selector)
+    button?.addEventListener('click', async () => {
+        button.disabled = true
+        try {
+            await action()
+        } finally {
+            button.disabled = false
+        }
+    })
+}
+
 export function initPasskeys() {
     if (!Passkeys.isSupported()) return
 
     // Sign-in page
     document.querySelectorAll('[data-passkey-login]').forEach((root) => {
         show(root)
-        root.querySelector('[data-passkey-login-button]')?.addEventListener('click', async () => {
+        onClick(root, '[data-passkey-login-button]', async () => {
             try {
                 const response = await Passkeys.verify()
                 window.location.href = response?.redirect || '/'
@@ -32,7 +45,7 @@ export function initPasskeys() {
     // Re-confirmation for sensitive actions
     document.querySelectorAll('[data-passkey-confirm]').forEach((root) => {
         show(root)
-        root.querySelector('[data-passkey-confirm-button]')?.addEventListener('click', async () => {
+        onClick(root, '[data-passkey-confirm-button]', async () => {
             try {
                 const response = await Passkeys.verify({
                     routes: { options: '/passkeys/confirm/options', submit: '/passkeys/confirm' },
@@ -47,7 +60,7 @@ export function initPasskeys() {
     // Add a passkey (security page and the offer after the first sign-in)
     document.querySelectorAll('[data-passkey-register]').forEach((root) => {
         show(root)
-        root.querySelector('[data-passkey-register-button]')?.addEventListener('click', async () => {
+        onClick(root, '[data-passkey-register-button]', async () => {
             const name = (root.querySelector('[data-passkey-name]')?.value || '').trim() || 'Passkey'
             try {
                 await Passkeys.register({ name: name.slice(0, 255) })

@@ -8,13 +8,13 @@
             @if (count($spaceMenu) > 0)
                 <div class="relative" x-data="{ open: false }" @keydown.escape="open = false">
                     <button type="button" @click="open = !open" :aria-expanded="open" aria-haspopup="menu" title="{{ __('More') }}"
-                            class="grid size-6 place-items-center rounded border border-slate-200 bg-white text-slate-600 hover:bg-slate-100">
+                            class="grid size-6 touch:size-11 place-items-center rounded border border-slate-200 bg-white text-slate-600 hover:bg-slate-100">
                         <x-kb-icon name="dots" class="size-4" /><span class="sr-only">{{ __('More') }}</span>
                     </button>
                     <div x-cloak x-show="open" @click.outside="open = false" role="menu"
                          class="absolute right-0 z-30 mt-1 w-64 rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
                         @foreach ($spaceMenu as $item)
-                            <a role="menuitem" href="{{ $item->urlFor($space->slug) }}" class="flex items-center gap-2 px-3 py-2 text-sm hover:bg-slate-50">
+                            <a role="menuitem" href="{{ $item->urlFor($space->slug) }}" class="tap-row flex items-center gap-2 px-3 py-2 text-sm hover:bg-slate-50">
                                 <x-kb-icon :name="$item->icon" class="size-4 text-slate-500" /> {{ __($item->label) }}
                             </a>
                         @endforeach
@@ -23,7 +23,7 @@
             @endif
             @if ($canReorder)
                 <a href="{{ route('pages.create', $space) }}" title="{{ __('New page') }}"
-                   class="grid size-6 place-items-center rounded border border-slate-200 bg-white text-slate-600 hover:bg-slate-100">
+                   class="grid size-6 touch:size-11 place-items-center rounded border border-slate-200 bg-white text-slate-600 hover:bg-slate-100">
                     <x-kb-icon name="plus" class="size-4" /><span class="sr-only">{{ __('New page') }}</span>
                 </a>
             @endif
@@ -35,16 +35,16 @@
     @else
         <x-page-tree :nodes="$tree" :current-page-id="$currentPageId" :favorites="$favorites" :can-reorder="$canReorder" :space="$space" />
         @if ($canReorder)
-            <p class="mt-3 px-2 text-xs text-slate-400 max-md:hidden">{{ __('Drag pages to sort them or drop them onto another page.') }}</p>
+            <p class="mt-3 px-2 text-xs text-slate-400 touch:hidden">{{ __('Drag pages to sort them or drop them onto another page.') }}</p>
         @endif
     @endif
 
     {{-- One "⋮" menu for all pages; __PAGE__ is replaced by the page id in resources/js/tree.js. --}}
     <template data-page-menu-template>
-        <div role="menu" class="fixed z-50 w-64 rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
+        <div role="menu" class="fixed z-50 max-h-[calc(100dvh-1rem)] w-64 overflow-y-auto rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
             @foreach ($pageMenu as $item)
                 @php($url = $item->urlFor('__PAGE__'))
-                @php($classes = 'flex w-full items-center gap-2 px-3 py-2 text-left text-sm '.($item->danger ? 'text-red-700 hover:bg-red-50' : 'hover:bg-slate-50'))
+                @php($classes = 'tap-row flex w-full items-center gap-2 px-3 py-2 text-left text-sm '.($item->danger ? 'text-red-700 hover:bg-red-50' : 'hover:bg-slate-50'))
                 @if ($item->danger)
                     <div class="my-1 border-t border-slate-100"></div>
                 @endif
@@ -61,7 +61,7 @@
                         @break
                     @case(\App\Core\Navigation\MenuItem::POST)
                     @case(\App\Core\Navigation\MenuItem::DELETE)
-                        <form method="post" action="{{ $url }}" @if ($item->confirm) data-confirm="{{ __($item->confirm) }}" @endif>
+                        <form method="post" action="{{ $url }}" @if ($item->confirm) data-confirm="{{ __($item->confirm) }}" data-confirm-action="{{ __($item->label) }}" @if ($item->danger) data-confirm-danger @endif @endif>
                             @csrf
                             @if ($item->kind === \App\Core\Navigation\MenuItem::DELETE) @method('DELETE') @endif
                             <button type="submit" role="menuitem" class="{{ $classes }}"

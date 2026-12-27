@@ -2,17 +2,11 @@ import Alpine from 'alpinejs'
 import { initPasskeys } from './passkeys'
 import { initPageTrees } from './tree'
 import { initCodeCopy } from './code-copy'
+import { initForms } from './forms'
+import { initSearchableSelects } from './searchable-select'
 
 window.Alpine = Alpine
 Alpine.start()
-
-// Forms with data-confirm ask before submitting (delete, restore …).
-document.addEventListener('submit', (event) => {
-    const message = event.target?.dataset?.confirm
-    if (message && !window.confirm(message)) {
-        event.preventDefault()
-    }
-})
 
 // <select data-autosubmit> submits its form on change (language switch).
 document.addEventListener('change', (event) => {
@@ -34,11 +28,16 @@ document.addEventListener('keydown', (event) => {
 initPasskeys()
 initPageTrees()
 initCodeCopy()
+initSearchableSelects()
+initForms()
 
 // Inline editing: a click into the page text (not on links or buttons) swaps
-// it for the editor. The editor bundle is only loaded then.
+// it for the editor. The editor bundle is only loaded then. Not on phones and
+// other touch screens: there a tap while reading must not start editing.
+const touchScreen = window.matchMedia('(pointer: coarse), (width < 48rem)')
 document.addEventListener('click', (event) => {
     const article = event.target.closest?.('[data-inline-edit]')
+    if (touchScreen.matches) return
     if (!article || article.hidden || event.target.closest('a, button, input, summary, .kb-code button')) return
     if (window.getSelection()?.toString()) return // selecting text to copy is not editing
     import('./inline-editor').then(({ startInlineEdit }) => startInlineEdit(article, event))

@@ -13,10 +13,11 @@
         </ul>
     </div>
 @endif
-@if ($errors->any())
+@php($remaining = collect($errors->getMessages())->except(request()->attributes->get('field_errors', []))->flatten())
+@if ($remaining->isNotEmpty())
     <div class="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
         <ul class="space-y-1">
-            @foreach ($errors->all() as $error)
+            @foreach ($remaining as $error)
                 <li>{{ $error }}</li>
             @endforeach
         </ul>

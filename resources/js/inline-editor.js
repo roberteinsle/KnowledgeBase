@@ -1,3 +1,4 @@
+import { confirmDialog } from './confirm-dialog'
 import { createRichEditor, markdownOf, slashLabelsFrom } from './tiptap'
 
 /**
@@ -43,8 +44,8 @@ export async function startInlineEdit(article, clickEvent) {
         window.removeEventListener('beforeunload', onLeave)
     }
 
-    const cancel = () => {
-        if (dirty && !window.confirm(d.msgDiscard)) return
+    const cancel = async () => {
+        if (dirty && !(await confirmDialog({ message: d.msgDiscard, action: d.labelDiscard, danger: true }))) return
         stop()
     }
 

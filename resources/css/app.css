@@ -9,6 +9,13 @@
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
+/* Phones and touch screens: tap areas of at least 44 px, fields with 16 px text (smaller makes iOS zoom in). */
+@custom-variant touch {
+    @media (pointer: coarse), (width < 48rem) {
+        @slot;
+    }
+}
+
 [x-cloak] { display: none !important; }
 
 /* Rendered Markdown */
@@ -31,7 +38,7 @@
 .kb-editor .ProseMirror ul[data-type='taskList'] li { @apply flex gap-2; }
 
 @utility btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition touch:min-h-11 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:opacity-50;
 }
 @utility btn-primary {
     @apply btn bg-indigo-600 text-white hover:bg-indigo-700;
@@ -46,7 +53,14 @@
     @apply btn text-slate-600 hover:bg-slate-100;
 }
 @utility input {
-    @apply block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 focus:outline-none;
+    @apply block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 focus:outline-none aria-invalid:border-red-500 touch:min-h-11 touch:text-base;
+}
+/* Tap area for links and icon buttons inside other content; tap-row for flex rows. */
+@utility tap {
+    @apply touch:inline-flex touch:min-h-11 touch:min-w-11 touch:items-center touch:justify-center;
+}
+@utility tap-row {
+    @apply touch:min-h-11;
 }
 @utility label {
     @apply mb-1 block text-sm font-medium text-slate-700;

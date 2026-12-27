@@ -17,7 +17,7 @@
                             @csrf
                             <button type="submit" class="btn-secondary"><x-kb-icon name="restore" class="size-4" /> {{ __('Restore') }}</button>
                         </form>
-                        <form method="post" action="{{ route('trash.destroy', $page) }}" data-confirm="{{ __('Delete this page, its sub-pages and attachments permanently? This cannot be undone.') }}">
+                        <form method="post" action="{{ route('trash.destroy', $page) }}" data-confirm="{{ __('Delete this page, its sub-pages and attachments permanently? This cannot be undone.') }}" data-confirm-action="{{ __('Delete permanently') }}" data-confirm-danger>
                             @csrf @method('DELETE')
                             <button type="submit" class="btn-danger"><x-kb-icon name="trash" class="size-4" /> {{ __('Delete permanently') }}</button>
                         </form>

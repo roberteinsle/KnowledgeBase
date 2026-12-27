@@ -16,12 +16,12 @@
     <title>{{ $title ? $title.' · ' : '' }}{{ $workspace->name }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="h-full text-slate-900 antialiased" x-data="{ nav: false }" @keydown.escape.window="nav = false">
+<body class="h-full text-slate-900 antialiased" data-label-busy="{{ __('Please wait …') }}" data-label-cancel="{{ __('Cancel') }}" x-data="{ nav: false }" @keydown.escape.window="nav = false">
 <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">{{ __('Skip to content') }}</a>
 
 <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
     <div class="mx-auto flex h-14 max-w-screen-2xl items-center gap-3 px-4">
-        <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2 font-semibold text-slate-900">
+        <a href="{{ route('home') }}" class="tap-row flex shrink-0 items-center gap-2 touch:min-w-11 font-semibold text-slate-900">
             <img src="{{ asset('favicon.svg') }}" alt="" class="size-8">
             <span class="hidden sm:inline">{{ $workspace->name }}</span>
         </a>
@@ -49,7 +49,7 @@
 
         <div class="ml-auto md:ml-0" x-data="{ open: false }" @keydown.escape.window="open = false">
             <button type="button" @click="open = !open" :aria-expanded="open" aria-haspopup="menu"
-                    class="flex items-center gap-2 rounded-full p-1 pr-2 text-sm text-slate-700 hover:bg-slate-100">
+                    class="tap-row flex items-center gap-2 rounded-full p-1 pr-2 text-sm text-slate-700 hover:bg-slate-100">
                 <img src="{{ $user->avatarUrl() }}" alt="" class="size-8 rounded-full object-cover">
                 <span class="hidden max-w-40 truncate lg:inline">{{ $user->name }}</span>
                 <x-kb-icon name="chevron-down" class="size-4" />
@@ -58,13 +58,13 @@
                  class="absolute right-4 mt-2 w-60 overflow-hidden rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
                 <div class="border-b border-slate-100 px-4 py-2 text-xs text-slate-500">{{ $user->email }}</div>
                 @foreach ($navigation->for($user, 'account') as $item)
-                    <a href="{{ route($item->route) }}" role="menuitem" class="flex items-center gap-3 px-4 py-2 text-sm hover:bg-slate-50">
+                    <a href="{{ route($item->route) }}" role="menuitem" class="tap-row flex items-center gap-3 px-4 py-2 text-sm hover:bg-slate-50">
                         <x-kb-icon :name="$item->icon" class="size-4 text-slate-500" /> {{ __($item->label) }}
                     </a>
                 @endforeach
                 <form method="post" action="{{ route('logout') }}" class="border-t border-slate-100">
                     @csrf
-                    <button type="submit" role="menuitem" class="flex w-full items-center gap-3 px-4 py-2 text-sm hover:bg-slate-50">
+                    <button type="submit" role="menuitem" class="tap-row flex w-full items-center gap-3 px-4 py-2 text-sm hover:bg-slate-50">
                         <x-kb-icon name="logout" class="size-4 text-slate-500" /> {{ __('Sign out') }}
                     </button>
                 </form>
@@ -77,7 +77,7 @@
 <div class="mx-auto flex max-w-screen-2xl">
     {{-- One sidebar: a column on desktop, a slide-in panel on phones. --}}
     <div x-cloak x-show="nav" @click="nav = false" class="fixed inset-0 top-14 z-20 bg-slate-900/30 md:hidden"></div>
-    <aside id="sidebar" class="fixed bottom-0 left-0 top-14 z-20 w-72 shrink-0 overflow-y-auto border-r border-slate-200 bg-slate-50 px-3 py-3 max-md:hidden md:sticky md:h-[calc(100vh-3.5rem)]"
+    <aside id="sidebar" class="fixed bottom-[calc(3.875rem+env(safe-area-inset-bottom))] left-0 top-14 z-20 w-72 max-md:w-[min(22rem,calc(100vw-2.5rem))] shrink-0 overflow-y-auto border-r border-slate-200 bg-slate-50 px-3 py-3 max-md:hidden md:sticky md:bottom-auto md:h-[calc(100vh-3.5rem)]"
            :class="{ 'max-md:hidden': !nav }" aria-label="{{ __('Navigation') }}">
         @foreach ($sidebar as $section)
             {{ $section }}

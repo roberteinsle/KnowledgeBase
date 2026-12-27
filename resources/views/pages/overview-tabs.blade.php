@@ -5,7 +5,7 @@
     <div class="mb-1 flex gap-1 overflow-x-auto border-b border-slate-200" role="tablist">
         @foreach ($tabs as $key => [$label, $icon])
             <button type="button" role="tab" :aria-selected="tab === '{{ $key }}'" @click="tab = '{{ $key }}'"
-                    class="-mb-px flex shrink-0 items-center gap-2 border-b-2 px-3 py-2.5 text-sm font-medium"
+                    class="tap-row -mb-px flex shrink-0 items-center gap-2 border-b-2 px-3 py-2.5 text-sm font-medium"
                     :class="tab === '{{ $key }}' ? 'border-slate-900 text-slate-900' : 'border-transparent text-slate-500 hover:text-slate-800'">
                 <x-kb-icon :name="$icon" class="size-4" /> {{ $label }}
             </button>

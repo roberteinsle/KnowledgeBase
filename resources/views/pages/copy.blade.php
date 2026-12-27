@@ -9,7 +9,7 @@
             @csrf
             <div>
                 <label for="target" class="label">{{ __('Target') }}</label>
-                <select id="target" name="target" class="input" required>
+                <select id="target" name="target" class="input" required data-searchable data-search-placeholder="{{ __('Search pages') }}" data-search-empty="{{ __('No matching page.') }}" @if ($errors->has('target') || $errors->has('target.*')) aria-invalid="true" aria-describedby="target-error" @endif>
                     @foreach ($targets as $target)
                         <optgroup label="{{ $target['space']->name }}">
                             <option value="space:{{ $target['space']->id }}">{{ __('Top level of :space', ['space' => $target['space']->name]) }}</option>
@@ -19,6 +19,7 @@
                         </optgroup>
                     @endforeach
                 </select>
+                <x-field-error name="target" />
             </div>
             <div class="flex gap-2">
                 <button type="submit" class="btn-primary"><x-kb-icon name="duplicate" class="size-4" /> {{ __('Copy') }}</button>

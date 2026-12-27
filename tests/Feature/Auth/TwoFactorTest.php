@@ -162,3 +162,7 @@ it('requires a fresh confirmation before a passkey can be registered', function 
     $this->withSession(['auth.password_confirmed_at' => time()])
         ->getJson('/user/passkeys/options')->assertOk();
 });
+
+it('does not force a numeric keyboard, because recovery codes contain letters', function () {
+    $this->withViewErrors([])->view('auth.two-factor')->assertSee('id="code"', false)->assertDontSee('inputmode', false);
+});

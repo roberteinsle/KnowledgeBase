@@ -11,7 +11,7 @@
     <title>{{ $title ? $title.' · ' : '' }}{{ $workspace->name }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="flex min-h-full flex-col items-center justify-center px-4 py-12 text-slate-900 antialiased">
+<body class="flex min-h-full flex-col items-center justify-center px-4 py-12 text-slate-900 antialiased" data-label-busy="{{ __('Please wait …') }}" data-label-cancel="{{ __('Cancel') }}">
     <div class="w-full max-w-sm">
         <div class="mb-8 flex flex-col items-center gap-3">
             <img src="{{ asset('favicon.svg') }}" alt="" class="size-12">
@@ -26,7 +26,7 @@
         <form method="post" action="{{ route('locale.guest') }}" class="mt-6 flex justify-center">
             @csrf
             <label for="guest-locale" class="sr-only">{{ __('Language') }}</label>
-            <select id="guest-locale" name="locale" class="rounded-md border-0 bg-transparent text-sm text-slate-500" data-autosubmit>
+            <select id="guest-locale" name="locale" class="rounded-md border-0 bg-transparent text-sm text-slate-500 touch:min-h-11 touch:text-base" data-autosubmit>
                 @foreach (\App\Core\Support\Locales::all() as $code => $name)
                     <option value="{{ $code }}" @selected(app()->getLocale() === $code)>{{ $name }}</option>
                 @endforeach
