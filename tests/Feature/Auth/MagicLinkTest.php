@@ -4,6 +4,7 @@ use App\Core\Activity\Activity;
 use App\Models\User;
 use App\Modules\Auth\Mail\MagicLinkMail;
 use App\Modules\Auth\Models\MagicLink;
+use App\Modules\Workspace\Models\Workspace;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -76,6 +77,21 @@ it('builds the link from APP_URL, not from the Host header', function () {
     $this->withHeader('Host', 'evil.example.net')->post('/login/link', ['email' => 'max@example.com']);
 
     Mail::assertSent(MagicLinkMail::class, fn (MagicLinkMail $mail) => str_starts_with($mail->url, 'https://kb.example.com/login/link/'));
+});
+
+it('uses the workspace name and the app colours in the mail, without images', function () {
+    config(['app.name' => 'Laravel']);
+    Workspace::current()->update(['name' => 'Team Handbook']);
+
+    $mail = new MagicLinkMail('https://kb.example.com/login/link/abc', 15);
+
+    $mail->assertHasSubject(__('Your sign-in link for :name', ['name' => 'Team Handbook']));
+    $mail->assertSeeInHtml('© '.date('Y').' Team Handbook.', false);
+    $mail->assertSeeInHtml('background-color: #4f39f6', false);
+    $mail->assertDontSeeInHtml('Laravel');
+    $mail->assertDontSeeInHtml('<img', false);
+    $mail->assertSeeInText('© '.date('Y').' Team Handbook.');
+    $mail->assertDontSeeInText('Laravel');
 });
 
 it('sends nothing to deactivated accounts', function () {
