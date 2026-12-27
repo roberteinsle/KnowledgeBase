@@ -21,6 +21,7 @@
 | `DISPLAY_TIMEZONE` | Time zone for display (default `Europe/Berlin`). Times are always stored in UTC. |
 | `PASSKEYS_USER_HANDLE_SECRET` | Optional. Defaults to `APP_KEY`. |
 | `PASSPORT_PRIVATE_KEY`, `PASSPORT_PUBLIC_KEY` | Optional. RSA keys for the OAuth tokens of the MCP server. Without them the keys are generated once on the first start and stored in the volume `app-storage` – that is enough for most installations. Changing them signs out all connected AI apps. See *OAuth keys* below. |
+| `TRUSTED_PROXY` | Optional. Where the web server takes the visitor IP from: `cloudflare` (default) or `local` for a reverse proxy without Cloudflare. See *Visitor IP for the rate limits* below. |
 | `MCP_REDIRECT_DOMAINS` | Comma-separated origins MCP clients may use as OAuth callback. Default: `https://claude.ai,https://claude.com,http://localhost` (localhost covers Claude Code and desktop clients). Never use `*`: anybody could register a client and trick users into approving it. |
 
 `APP_DEBUG` is fixed to `false` in the image.
@@ -62,7 +63,11 @@ All requests of the administration – including saving forms and uploading file
 
 Recommended Access settings: *HttpOnly* cookie attribute on, session duration about 24 hours, binding cookie optional.
 
-As the app is only reachable through the proxy, it trusts the forwarded visitor IP (for rate limits).
+### Visitor IP for the rate limits
+
+The web server in the image takes the visitor IP from Cloudflare's `CF-Connecting-IP` header; the app itself ignores `X-Forwarded-For`, because that header can contain the proxy's address or a forged one. This is only reliable if the server accepts web traffic through Cloudflare alone (step 3 above).
+
+If you run the app **without** Cloudflare in front, set `TRUSTED_PROXY=local`; otherwise all visitors share the address of your reverse proxy and therefore one rate limit.
 
 ## Rate limits
 

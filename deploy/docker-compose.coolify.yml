@@ -21,6 +21,8 @@ services:
       - MCP_REDIRECT_DOMAINS=${MCP_REDIRECT_DOMAINS:-https://claude.ai,https://claude.com,http://localhost}
       - PASSPORT_PRIVATE_KEY=${PASSPORT_PRIVATE_KEY:-}
       - PASSPORT_PUBLIC_KEY=${PASSPORT_PUBLIC_KEY:-}
+      # Woher der Webserver die Besucher-IP nimmt (Rate-Limits). Ohne Cloudflare davor: local
+      - TRUSTED_PROXY=${TRUSTED_PROXY:-cloudflare}
       - LOG_CHANNEL=stderr
       - DB_CONNECTION=pgsql
       - DB_HOST=${DB_HOST}

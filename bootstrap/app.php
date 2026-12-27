@@ -15,9 +15,14 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Only reachable through Cloudflare/Coolify's proxy (see handbuch/Betrieb.md),
-        // so the forwarded client IP can be trusted for rate limits.
-        $middleware->trustProxies(at: '*');
+        // The web server in the image already resolves the visitor IP into REMOTE_ADDR
+        // (TRUSTED_PROXY, default: CF-Connecting-IP from Cloudflare). X-Forwarded-For is
+        // deliberately not trusted: it would yield the proxy's address or a forged one,
+        // and rate limits would count the wrong visitor. See handbuch/Operations.md.
+        $middleware->trustProxies(
+            at: '*',
+            headers: Request::HEADER_X_FORWARDED_HOST | Request::HEADER_X_FORWARDED_PORT | Request::HEADER_X_FORWARDED_PROTO,
+        );
         $middleware->prepend(BlockDefaultLivewireEndpoints::class);
         $middleware->append(SecurityHeaders::class);
         $middleware->web(append: [SetLocale::class, 'throttle:web']);

@@ -12,6 +12,7 @@
         <ul class="list-disc space-y-1 pl-5">
             <li>{{ __('search and read the pages of all spaces you can read') }}</li>
             <li>{{ __('create, change and move pages where you are an editor') }}</li>
+            <li>{{ __('move pages to the trash where you are a space admin') }}</li>
             @if ($user->isAdmin())
                 <li>{{ __('create and change spaces (you are an administrator)') }}</li>
             @endif

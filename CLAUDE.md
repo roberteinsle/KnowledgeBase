@@ -72,6 +72,8 @@ Modules: `Workspace` (settings, users, home page), `Auth` (magic link, passkeys,
 - Filament resources/pages use the trait `App\Filament\Concerns\AdminOnly` and write through the services in `handleRecordCreation`/`handleRecordUpdate`. Images from the private disk are shown via the app's own protected routes (e.g. `spaces.icon` as `ImageColumn` state), not via storage URLs.
 - Livewire is only used by Filament: its update/upload/preview endpoints are moved below `/admin/livewire/…` (CoreServiceProvider; Livewire's own upload/preview routes are renamed so the name lookup – first route wins – points to ours) and the default `/livewire-<hash>/…` endpoints are closed by `BlockDefaultLivewireEndpoints`. Keep it that way so Cloudflare Access on `/admin` covers every admin request.
 - Filament uses its own precompiled CSS: custom Blade views inside Filament (widgets) cannot rely on the app's Tailwind classes – use Filament components or inline styles.
+- The visitor IP comes from the web server (`TRUSTED_PROXY` → `REMOTE_ADDR`); `bootstrap/app.php` deliberately does not trust `X-Forwarded-For` – adding it back breaks every per-IP rate limit.
+- Workflow actions are pinned to commit SHAs with the version as comment (Dependabot updates both); never use a branch or moving tag.
 - `/up` is a custom plain-text health check (DB ping), not Laravel's default page (which loads external fonts/scripts).
 - The CSP is only sent outside `local`, so the dev server does not show CSP problems – check uploads and new frontend libraries against the production image (`docker build` + run) before shipping.
 - Test data and examples only with invented names; never take names from screenshots or real systems.
