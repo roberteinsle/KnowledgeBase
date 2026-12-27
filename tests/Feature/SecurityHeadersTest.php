@@ -51,3 +51,23 @@ it('allows the OAuth callback as form target on the consent page only', function
 
     expect($this->get('/account')->headers->get('Content-Security-Policy'))->toContain("form-action 'self';");
 });
+
+it('takes the visitor IP from the web server, not from X-Forwarded-For', function () {
+    $server = ['REMOTE_ADDR' => '198.51.100.7', 'HTTP_X_FORWARDED_FOR' => '203.0.113.99, 172.70.0.9', 'HTTP_X_FORWARDED_PROTO' => 'https'];
+
+    $this->withServerVariables($server)->get('/login')->assertOk()->assertHeader('Strict-Transport-Security');
+
+    expect(request()->ip())->toBe('198.51.100.7');
+});
+
+it('cannot evade the sign-in link limit with a forged X-Forwarded-For', function () {
+    foreach (range(1, 30) as $i) {
+        $this->withServerVariables(['REMOTE_ADDR' => '198.51.100.7', 'HTTP_X_FORWARDED_FOR' => "203.0.113.$i"])
+            ->post('/login/link', ['email' => "person$i@example.com"])->assertRedirect('/login');
+    }
+
+    $this->withServerVariables(['REMOTE_ADDR' => '198.51.100.7', 'HTTP_X_FORWARDED_FOR' => '203.0.113.200'])
+        ->post('/login/link', ['email' => 'person31@example.com'])->assertTooManyRequests();
+    $this->withServerVariables(['REMOTE_ADDR' => '198.51.100.8', 'HTTP_X_FORWARDED_FOR' => '203.0.113.200'])
+        ->post('/login/link', ['email' => 'person32@example.com'])->assertRedirect('/login');
+});

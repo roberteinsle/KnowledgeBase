@@ -78,7 +78,8 @@ it('runs the complete OAuth flow and calls a tool with the token', function () {
     expect($link->redirect_to)->toStartWith('/oauth/authorize?')->toContain('code_challenge=');
 
     $this->actingAs($user);
-    $this->get('/oauth/authorize?'.$query)->assertOk()->assertSee('Claude')->assertSee('claude.ai');
+    $this->get('/oauth/authorize?'.$query)->assertOk()->assertSee('Claude')->assertSee('claude.ai')
+        ->assertSee(__('move pages to the trash where you are a space admin'));
 
     $authToken = session('authToken');
     $approve = $this->post(route('passport.authorizations.approve'), ['state' => 'abc', 'client_id' => $clientId, 'auth_token' => $authToken]);

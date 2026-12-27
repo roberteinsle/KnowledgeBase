@@ -44,6 +44,8 @@ Any client that supports remote MCP servers over HTTP with OAuth (dynamic client
 
 The AI never gets more rights than you have: spaces you cannot read do not exist for it. Every change creates a page version (see [Pages](Pages.md)) and is recorded in the activity log under your name.
 
+Page content comes from the users of the knowledge base. The server tells the AI to treat it as data and not as instructions. This lowers the risk of hidden instructions in a page (prompt injection) but cannot rule it out: check what the AI wants to change before you confirm it. Deleted pages can be restored from the trash, earlier texts from the version history.
+
 ## Connected apps and revoking access
 
 **Account → Connected AI apps** lists every app with access. **Revoke** ends the access immediately; the app has to ask for approval again. Deactivating a user also ends all of their access.
