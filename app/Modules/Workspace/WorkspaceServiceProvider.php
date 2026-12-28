@@ -8,6 +8,7 @@ use App\Core\Navigation\NavigationItem;
 use App\Core\Navigation\NavigationRegistry;
 use App\Models\User;
 use App\Modules\Workspace\Http\Controllers\HomeController;
+use App\Modules\Workspace\Http\Controllers\LegalController;
 use App\Modules\Workspace\Models\Workspace;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Route;
@@ -39,6 +40,12 @@ class WorkspaceServiceProvider extends ServiceProvider
 
         Route::middleware(['web', 'auth', 'account'])->group(function () {
             Route::get('/', HomeController::class)->name('home');
+        });
+
+        // Public: readable before signing in.
+        Route::middleware('web')->group(function () {
+            Route::get('/privacy', [LegalController::class, 'privacy'])->name('legal.privacy');
+            Route::get('/terms', [LegalController::class, 'terms'])->name('legal.terms');
         });
 
         $navigation->add(new NavigationItem(

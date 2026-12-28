@@ -54,7 +54,7 @@ class WorkspaceSettings extends Page implements HasSchemas
 
     public function mount(): void
     {
-        $this->form->fill(Workspace::current()->only(['name', 'description', 'default_locale', 'enforce_mfa']));
+        $this->form->fill(Workspace::current()->only(['name', 'description', 'default_locale', 'enforce_mfa', 'privacy_policy', 'terms_of_use']));
     }
 
     public function form(Schema $schema): Schema
@@ -67,6 +67,10 @@ class WorkspaceSettings extends Page implements HasSchemas
                     ->options(Locales::all())->in(Locales::codes()),
                 Toggle::make('enforce_mfa')->label(__('Require a passkey or authenticator app for everyone'))
                     ->helperText(__('Users who only sign in with e-mail links must set up a passkey or an authenticator app first.')),
+                Textarea::make('privacy_policy')->label(__('Privacy policy'))->maxLength(50000)->rows(12)
+                    ->helperText(__('Markdown. Publicly visible at :url and linked on the sign-in page and under Account. Empty: no page, no link.', ['url' => route('legal.privacy')])),
+                Textarea::make('terms_of_use')->label(__('Terms of use'))->maxLength(50000)->rows(12)
+                    ->helperText(__('Markdown. Publicly visible at :url and linked on the sign-in page and under Account. Empty: no page, no link.', ['url' => route('legal.terms')])),
             ])
             ->statePath('data');
     }
@@ -79,6 +83,8 @@ class WorkspaceSettings extends Page implements HasSchemas
             'description' => $data['description'] ?? null,
             'default_locale' => $data['default_locale'],
             'enforce_mfa' => (bool) $data['enforce_mfa'],
+            'privacy_policy' => $data['privacy_policy'] ?? null,
+            'terms_of_use' => $data['terms_of_use'] ?? null,
         ]);
 
         Notification::make()->title(__('Saved.'))->success()->send();

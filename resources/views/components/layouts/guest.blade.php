@@ -1,4 +1,4 @@
-@props(['title' => null])
+@props(['title' => null, 'wide' => false])
 @php($workspace = \App\Modules\Workspace\Models\Workspace::current())
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full bg-slate-50">
@@ -12,7 +12,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="flex min-h-full flex-col items-center justify-center px-4 py-12 text-slate-900 antialiased" data-label-busy="{{ __('Please wait …') }}" data-label-cancel="{{ __('Cancel') }}">
-    <div class="w-full max-w-sm">
+    <div @class(['w-full', 'max-w-3xl' => $wide, 'max-w-sm' => ! $wide])>
         <div class="mb-8 flex flex-col items-center gap-3">
             <img src="{{ asset('favicon.svg') }}" alt="" class="size-12">
             <h1 class="text-xl font-semibold">{{ $workspace->name }}</h1>
@@ -33,6 +33,7 @@
             </select>
             <noscript><button type="submit" class="ml-2 text-sm underline">{{ __('Change') }}</button></noscript>
         </form>
+        <x-legal-links class="mt-4 justify-center" />
     </div>
 </body>
 </html>

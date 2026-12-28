@@ -4,6 +4,7 @@ use App\Core\Http\LegacyRedirects;
 use App\Modules\Auth\Http\Controllers\AccountController;
 use App\Modules\Auth\Http\Controllers\AvatarController;
 use App\Modules\Auth\Http\Controllers\ConfirmController;
+use App\Modules\Auth\Http\Controllers\DeleteAccountController;
 use App\Modules\Auth\Http\Controllers\LoginController;
 use App\Modules\Auth\Http\Controllers\MagicLinkController;
 use App\Modules\Auth\Http\Controllers\SecurityController;
@@ -51,6 +52,10 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('account')->group(function () {
         Route::get('/account', [AccountController::class, 'edit'])->name('account.edit');
+        // The DELETE checks the fresh confirmation itself (a redirect back to a DELETE is impossible).
+        Route::get('/account/delete', [DeleteAccountController::class, 'show'])
+            ->middleware('password.confirm')->name('account.delete');
+        Route::delete('/account', [DeleteAccountController::class, 'destroy'])->name('account.destroy');
         Route::put('/account', [AccountController::class, 'update'])->name('account.update');
         Route::post('/account/avatar', [AvatarController::class, 'store'])->middleware('throttle:uploads')->name('account.avatar.store');
         Route::delete('/account/avatar', [AvatarController::class, 'destroy'])->name('account.avatar.destroy');

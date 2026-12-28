@@ -23,3 +23,17 @@ Apps such as Claude that you connected via MCP, with the date of the connection.
 ## Security
 
 **Passkeys and two-factor authentication** leads to the security page – see [Sign-in](Sign-in.md).
+
+## Delete account
+
+**Delete account** at the bottom of the account page deletes your own account for good. If your last sign-in is more than 15 minutes ago, confirm first with a passkey or a link from your mailbox.
+
+- **Deleted:** name, e-mail address, profile picture, passkeys, authenticator app, favorites and connected AI apps (their access ends immediately).
+- **Kept:** pages and attachments you created; "unknown" appears as author. Personal data written into the content of pages is not touched.
+- **Activity log:** your entries stay, without your name and e-mail address.
+
+The only active administrator cannot delete the account until somebody else is administrator.
+
+## Privacy policy and terms of use
+
+If the operator has entered these texts, they are linked at the bottom of the account page and on the sign-in page.

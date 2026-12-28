@@ -11,9 +11,11 @@ use App\Core\Admin\HealthCheckRegistry;
 use App\Core\Navigation\NavigationItem;
 use App\Core\Navigation\NavigationRegistry;
 use App\Models\User;
+use App\Modules\Auth\Services\AvatarService;
 use App\Modules\Auth\Services\LoginService;
 use App\Modules\Auth\Services\MagicLinkService;
 use App\Modules\Auth\Services\MailCheckService;
+use App\Modules\Workspace\Events\UserDeleting;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -68,6 +70,9 @@ class AuthServiceProvider extends ServiceProvider
             request()->session()->forget(LoginService::PENDING_KEY);
             app(ActivityLogger::class)->log('auth.login', $user, userId: $user->id);
         });
+
+        // The picture is a file, the database cascade does not cover it.
+        Event::listen(UserDeleting::class, fn (UserDeleting $event) => $this->app->make(AvatarService::class)->deleteFile($event->user));
 
         $navigation->add(new NavigationItem(
             key: 'account',

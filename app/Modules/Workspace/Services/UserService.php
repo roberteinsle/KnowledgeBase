@@ -5,6 +5,7 @@ namespace App\Modules\Workspace\Services;
 use App\Core\Activity\ActivityLogger;
 use App\Models\User;
 use App\Modules\Groups\Models\Group;
+use App\Modules\Workspace\Events\UserDeleting;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -63,25 +64,41 @@ final class UserService
 
     public function delete(User $user): void
     {
-        if ($user->isAdmin()) {
-            $this->ensureAnotherAdmin($user);
-        }
+        DB::transaction(function () use ($user) {
+            // Locked, so two administrators cannot delete themselves at the same time.
+            User::query()->where('role', User::ROLE_ADMIN)->orderBy('id')->lockForUpdate()->pluck('id');
 
-        $this->activity->log('user.deleted', $user, ['email' => $user->email]);
-        $user->delete();
+            if ($user->isAdmin()) {
+                $this->ensureAnotherAdmin($user);
+            }
+
+            UserDeleting::dispatch($user);
+            $this->activity->forgetPerson($user);
+            $this->activity->log('user.deleted', $user);
+            $user->delete();
+        });
+    }
+
+    /** Whether the account may be deleted: the last active administrator has to stay. */
+    public function canDelete(User $user): bool
+    {
+        return ! $user->isAdmin() || $this->hasOtherAdmin($user);
     }
 
     private function ensureAnotherAdmin(User $user): void
     {
-        $others = User::query()
+        if (! $this->hasOtherAdmin($user)) {
+            throw ValidationException::withMessages(['role' => __('At least one active administrator must remain.')]);
+        }
+    }
+
+    private function hasOtherAdmin(User $user): bool
+    {
+        return User::query()
             ->where('role', User::ROLE_ADMIN)
             ->where('is_active', true)
             ->whereKeyNot($user->id)
             ->exists();
-
-        if (! $others) {
-            throw ValidationException::withMessages(['role' => __('At least one active administrator must remain.')]);
-        }
     }
 
     private function role(string $role): string

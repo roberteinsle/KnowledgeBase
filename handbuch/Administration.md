@@ -18,13 +18,13 @@ The start page of the administration shows:
 - **New:** name, e-mail address, role (*Member* or *Administrator*), language, groups. The user then signs in with a sign-in link.
 - **Send sign-in link:** sends the user a link directly (e.g. as an invitation).
 - **Deactivate** (switch *Active*): the user is signed out on the next request and can no longer sign in – neither with a link nor with a passkey. Their pages are kept.
-- **Delete:** removes the account. Pages are kept; "unknown" appears as author.
+- **Delete:** removes the account with profile picture and connected AI apps, and removes name and e-mail address from its entries in the activity log. Pages are kept; "unknown" appears as author. Users can also [delete their own account](Account.md).
 
 There must always be at least one active administrator; the last one can be neither demoted nor deactivated nor deleted.
 
 ### First administrator
 
-After installation there is no user yet. The address from the environment variable `ADMIN_EMAIL` can still sign in: the first time it requests a sign-in link, the account is created as administrator.
+After installation there is no user yet. The address from the environment variable `ADMIN_EMAIL` can still sign in: the first time it requests a sign-in link, the account is created as administrator. This also applies after the account has been deleted: change or empty `ADMIN_EMAIL` if that person should not come back.
 
 ## Groups
 
@@ -49,3 +49,4 @@ After installation there is no user yet. The address from the environment variab
 - **Name** and **description** (shown in the header, on the home page and in e-mails)
 - **Default language** for everybody who has not chosen a language and whose browser language is not supported
 - **Require a passkey or authenticator app for everyone**
+- **Privacy policy** and **terms of use** (Markdown): publicly visible at `/privacy` and `/terms`, linked on the sign-in page and under *Account*. While a field is empty there is neither page nor link. The app ships no text of its own: what applies depends on who runs the installation and which services receive data – usually hosting, a proxy such as Cloudflare, the e-mail provider for sign-in links and the AI apps that users connect. Have the texts checked legally.
