@@ -599,5 +599,18 @@
     "Please choose a file.": "Please choose a file.",
     "Please paste some Markdown.": "Please paste some Markdown.",
     "Search pages": "Search pages",
-    "No matching page.": "No matching page."
+    "No matching page.": "No matching page.",
+    "Back": "Back",
+    "Privacy policy": "Privacy policy",
+    "Terms of use": "Terms of use",
+    "Legal information": "Legal information",
+    "Markdown. Publicly visible at :url and linked on the sign-in page and under Account. Empty: no page, no link.": "Markdown. Publicly visible at :url and linked on the sign-in page and under Account. Empty: no page, no link.",
+    "Delete account": "Delete account",
+    "Delete your account for good?": "Delete your account for good?",
+    "Your account has been deleted.": "Your account has been deleted.",
+    "This deletes your account :email for good. It cannot be undone.": "This deletes your account :email for good. It cannot be undone.",
+    "Deleted: name, e-mail address, profile picture, passkeys, authenticator app, favorites and connected AI apps.": "Deleted: name, e-mail address, profile picture, passkeys, authenticator app, favorites and connected AI apps.",
+    "Kept: pages and attachments you created. They no longer show your name.": "Kept: pages and attachments you created. They no longer show your name.",
+    "Your entries in the activity log stay without your name and e-mail address.": "Your entries in the activity log stay without your name and e-mail address.",
+    "You are the only active administrator. Make somebody else an administrator first, then you can delete your account.": "You are the only active administrator. Make somebody else an administrator first, then you can delete your account."
 }

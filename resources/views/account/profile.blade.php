@@ -54,4 +54,6 @@
     @endforeach
 
     <p class="mt-6 text-sm"><a href="{{ route('account.security') }}" class="tap text-indigo-700 hover:underline">{{ __('Passkeys and two-factor authentication') }} →</a></p>
+    <p class="mt-2 text-sm"><a href="{{ route('account.delete') }}" class="tap text-red-700 hover:underline">{{ __('Delete account') }} →</a></p>
+    <x-legal-links class="mt-6" />
 </x-layouts.app>

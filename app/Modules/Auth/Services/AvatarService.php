@@ -5,6 +5,7 @@ namespace App\Modules\Auth\Services;
 use App\Core\Activity\ActivityLogger;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -25,6 +26,15 @@ final class AvatarService
     {
         $this->replace($user, null);
         $this->activity->log('user.avatar_removed', $user);
+    }
+
+    /** For deleted accounts; only once the deletion is committed. */
+    public function deleteFile(User $user): void
+    {
+        $path = $user->avatar_path;
+        if ($path !== null) {
+            DB::afterCommit(fn () => Storage::disk('local')->delete($path));
+        }
     }
 
     private function replace(User $user, ?string $path): void

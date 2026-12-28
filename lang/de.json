@@ -599,5 +599,18 @@
     "Please choose a file.": "Bitte wähle eine Datei aus.",
     "Please paste some Markdown.": "Bitte füge Markdown-Text ein.",
     "Search pages": "Seiten suchen",
-    "No matching page.": "Keine passende Seite."
+    "No matching page.": "Keine passende Seite.",
+    "Back": "Zurück",
+    "Privacy policy": "Datenschutzerklärung",
+    "Terms of use": "Nutzungsbedingungen",
+    "Legal information": "Rechtliches",
+    "Markdown. Publicly visible at :url and linked on the sign-in page and under Account. Empty: no page, no link.": "Markdown. Öffentlich sichtbar unter :url und auf der Anmeldeseite sowie unter Konto verlinkt. Leer: keine Seite, kein Link.",
+    "Delete account": "Konto löschen",
+    "Delete your account for good?": "Dein Konto endgültig löschen?",
+    "Your account has been deleted.": "Dein Konto wurde gelöscht.",
+    "This deletes your account :email for good. It cannot be undone.": "Damit löschst du dein Konto :email endgültig. Das lässt sich nicht rückgängig machen.",
+    "Deleted: name, e-mail address, profile picture, passkeys, authenticator app, favorites and connected AI apps.": "Gelöscht werden: Name, E-Mail-Adresse, Profilbild, Passkeys, Authenticator-App, Favoriten und verbundene KI-Apps.",
+    "Kept: pages and attachments you created. They no longer show your name.": "Erhalten bleiben: Seiten und Anhänge, die du erstellt hast. Dein Name steht dort nicht mehr als Autor.",
+    "Your entries in the activity log stay without your name and e-mail address.": "Deine Einträge im Aktivitätsprotokoll bleiben ohne Name und E-Mail-Adresse erhalten.",
+    "You are the only active administrator. Make somebody else an administrator first, then you can delete your account.": "Du bist der einzige aktive Administrator. Mach zuerst jemand anderen zum Administrator, dann kannst du dein Konto löschen."
 }

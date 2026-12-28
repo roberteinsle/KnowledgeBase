@@ -2,12 +2,17 @@
 
 namespace App\Core\Activity;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Arr;
 
 final class ActivityLogger
 {
     /** Keys whose values are never written to the log. */
-    private const MASKED = ['token', 'secret', 'password', 'totp_secret', 'totp_recovery_codes', 'content', 'text_content', 'credential'];
+    private const MASKED = ['token', 'secret', 'password', 'totp_secret', 'totp_recovery_codes', 'content', 'text_content', 'credential', 'privacy_policy', 'terms_of_use'];
+
+    /** Personal data in entries about a user, removed when the account is deleted. */
+    private const PERSONAL = ['name', 'email'];
 
     /**
      * @param  array<string, mixed>  $properties
@@ -21,6 +26,22 @@ final class ActivityLogger
             'subject_id' => $subject?->getKey(),
             'properties' => $this->mask($properties) ?: null,
         ]);
+    }
+
+    /**
+     * Removes name and e-mail address of a deleted account from its entries.
+     * The entries themselves stay (what happened when), without the person.
+     */
+    public function forgetPerson(User $user): void
+    {
+        Activity::query()
+            ->where('subject_type', $user->getMorphClass())
+            ->where('subject_id', $user->getKey())
+            ->whereNotNull('properties')
+            ->eachById(function (Activity $entry) {
+                $entry->properties = Arr::except($entry->properties ?? [], self::PERSONAL) ?: null;
+                $entry->save();
+            });
     }
 
     /**

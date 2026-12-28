@@ -12,10 +12,15 @@ use App\Modules\Mcp\Account\ConnectedAppsSection;
 use App\Modules\Mcp\Http\Controllers\ConnectionController;
 use App\Modules\Mcp\Http\Middleware\EnsureActiveTokenUser;
 use App\Modules\Mcp\Servers\KnowledgebaseServer;
+use App\Modules\Workspace\Events\UserDeleting;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Mcp\Facades\Mcp;
+use Laravel\Passport\AuthCode;
+use Laravel\Passport\DeviceCode;
 use Laravel\Passport\Passport;
+use Laravel\Passport\RefreshToken;
 use Laravel\Passport\Token;
 
 /**
@@ -37,6 +42,15 @@ class McpServiceProvider extends ServiceProvider
 
         Route::middleware(['web', 'auth', 'account'])->group(function () {
             Route::delete('/account/connections/{client}', [ConnectionController::class, 'destroy'])->name('mcp.connections.destroy');
+        });
+
+        // Passport's tables have no foreign key to the users.
+        Event::listen(UserDeleting::class, function (UserDeleting $event) {
+            $tokens = Token::query()->where('user_id', $event->user->id);
+            RefreshToken::query()->whereIn('access_token_id', (clone $tokens)->select('id'))->delete();
+            $tokens->delete();
+            AuthCode::query()->where('user_id', $event->user->id)->delete();
+            DeviceCode::query()->where('user_id', $event->user->id)->delete();
         });
 
         $account->add($this->app->make(ConnectedAppsSection::class));

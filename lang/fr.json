@@ -599,5 +599,18 @@
     "Please choose a file.": "Veuillez choisir un fichier.",
     "Please paste some Markdown.": "Veuillez coller du texte Markdown.",
     "Search pages": "Rechercher des pages",
-    "No matching page.": "Aucune page correspondante."
+    "No matching page.": "Aucune page correspondante.",
+    "Back": "Retour",
+    "Privacy policy": "Politique de confidentialité",
+    "Terms of use": "Conditions d’utilisation",
+    "Legal information": "Informations légales",
+    "Markdown. Publicly visible at :url and linked on the sign-in page and under Account. Empty: no page, no link.": "Markdown. Visible publiquement sur :url, avec un lien sur la page de connexion et sous Compte. Vide : pas de page, pas de lien.",
+    "Delete account": "Supprimer le compte",
+    "Delete your account for good?": "Supprimer définitivement votre compte ?",
+    "Your account has been deleted.": "Votre compte a été supprimé.",
+    "This deletes your account :email for good. It cannot be undone.": "Votre compte :email sera supprimé définitivement. Cette action est irréversible.",
+    "Deleted: name, e-mail address, profile picture, passkeys, authenticator app, favorites and connected AI apps.": "Supprimés : nom, adresse e-mail, photo de profil, clés d’accès, application d’authentification, favoris et applications d’IA connectées.",
+    "Kept: pages and attachments you created. They no longer show your name.": "Conservés : les pages et pièces jointes que vous avez créées. Votre nom n’y figure plus comme auteur.",
+    "Your entries in the activity log stay without your name and e-mail address.": "Vos entrées dans le journal d’activité sont conservées sans votre nom ni votre adresse e-mail.",
+    "You are the only active administrator. Make somebody else an administrator first, then you can delete your account.": "Vous êtes le seul administrateur actif. Nommez d’abord un autre administrateur, puis vous pourrez supprimer votre compte."
 }

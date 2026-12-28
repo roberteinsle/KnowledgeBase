@@ -13,10 +13,12 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $description
  * @property string $default_locale
  * @property bool $enforce_mfa
+ * @property string|null $privacy_policy
+ * @property string|null $terms_of_use
  */
 class Workspace extends Model
 {
-    protected $fillable = ['name', 'description', 'default_locale', 'enforce_mfa'];
+    protected $fillable = ['name', 'description', 'default_locale', 'enforce_mfa', 'privacy_policy', 'terms_of_use'];
 
     protected function casts(): array
     {
