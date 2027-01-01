@@ -1,6 +1,6 @@
 @php($isNew = $page === null)
 <x-layouts.app :title="$isNew ? __('New page') : __('Edit: :title', ['title' => $page->title])">
-    <form method="post" action="{{ $isNew ? route('pages.store', $space) : route('pages.update', $page) }}" data-editor-form data-busy-label="{{ __('Saving …') }}" class="space-y-4 max-md:pb-16">
+    <form method="post" action="{{ $isNew ? route('pages.store', $space) : route('pages.update', $page) }}" data-editor-form data-unsaved-guard @if ($errors->any()) data-unsaved="1" @endif data-busy-label="{{ __('Saving …') }}" class="space-y-4 max-md:pb-16">
         @csrf
         @unless ($isNew) @method('PUT') <input type="hidden" name="version" value="{{ old('version', $page->version) }}"> @endunless
         @if ($isNew && $parent) <input type="hidden" name="parent_id" value="{{ $parent->id }}"> @endif
@@ -21,9 +21,9 @@
         </div>
 
         <div>
-            <label for="title" class="sr-only">{{ __('Title') }}</label>
+            <label for="title" class="label">{{ __('Title') }}</label>
             <input id="title" name="title" type="text" required maxlength="255" autofocus
-                   value="{{ old('title', $page?->title) }}" placeholder="{{ __('Title') }}"
+                   value="{{ old('title', $page?->title) }}"
                    class="w-full border-0 border-b border-slate-200 bg-transparent px-0 py-2 text-3xl font-semibold focus:border-indigo-500 focus:ring-0 focus:outline-none" @if ($errors->has('title') || $errors->has('title.*')) aria-invalid="true" aria-describedby="title-error" @endif>
             <x-field-error name="title" />
         </div>

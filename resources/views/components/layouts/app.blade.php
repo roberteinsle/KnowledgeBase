@@ -16,7 +16,7 @@
     <title>{{ $title ? $title.' · ' : '' }}{{ $workspace->name }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="h-full text-slate-900 antialiased" data-label-busy="{{ __('Please wait …') }}" data-label-cancel="{{ __('Cancel') }}" x-data="{ nav: false }" @keydown.escape.window="nav = false">
+<body class="h-full text-slate-900 antialiased" data-label-busy="{{ __('Please wait …') }}" data-label-cancel="{{ __('Cancel') }}" data-label-close="{{ __('Close') }}" data-label-copy-failed="{{ __('Copying failed. Please select the text and copy it yourself.') }}" x-data="{ nav: false }" @keydown.escape.window="nav = false">
 <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">{{ __('Skip to content') }}</a>
 
 <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
@@ -37,9 +37,9 @@
             @endforeach
         </nav>
 
-        <form action="{{ route('search') }}" method="get" role="search" class="mx-auto hidden w-full max-w-xl md:block">
-            <label for="global-search" class="sr-only">{{ __('Search') }}</label>
-            <div class="relative">
+        <form action="{{ route('search') }}" method="get" role="search" class="mx-auto hidden w-full max-w-xl items-center gap-2 md:flex">
+            <label for="global-search" class="shrink-0 text-sm font-medium text-slate-700">{{ __('Search') }}</label>
+            <div class="relative flex-1">
                 <x-kb-icon name="search" class="pointer-events-none absolute left-3 top-2.5 size-4 text-slate-400" />
                 <input id="global-search" name="q" type="search" value="{{ request()->routeIs('search') ? request('q') : '' }}"
                        placeholder="{{ __('Search pages and attachments') }}" maxlength="200"

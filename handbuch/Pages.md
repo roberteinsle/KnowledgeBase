@@ -89,6 +89,10 @@ On wide screens longer pages (three or more headings) additionally show an **On 
 
 If somebody else saves the page while you are editing it, your save is rejected instead of overwriting their changes. Copy your text, reload the page and add your changes again.
 
+### Unsaved changes
+
+If you leave the editor with unsaved changes – in the title, the labels or the text – the browser asks first. This also applies when saving was rejected and your input is shown again.
+
 ## Labels
 
 Labels group pages across spaces. Enter them comma-separated in the **Labels** field when editing. They are stored in lower case, spaces become hyphens ("HR Processes" becomes `hr-processes`). Clicking a label shows all pages with that label that you may read.
@@ -107,7 +111,7 @@ Fastest with the mouse in the page tree (see above). Alternatively **⋮ → Mov
 
 ## Attachments
 
-At the bottom of every page: upload files (up to 20 MB per file, up to 10 files at once). Allowed are PDF, images (PNG, JPG, GIF, WebP), text, Markdown, CSV, ZIP and office documents (docx, xlsx, pptx, odt, ods).
+At the bottom of every page: upload files (up to 20 MB per file, up to 10 files at once). Allowed are PDF, images (PNG, JPG, GIF, WebP), text, Markdown, CSV, ZIP and office documents (docx, xlsx, pptx, odt, ods). A bar shows the progress while the files are uploaded.
 
 - PDFs and images open in the browser, all other files are downloaded.
 - Only users who may read the page see its attachments.

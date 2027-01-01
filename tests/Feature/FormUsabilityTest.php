@@ -49,3 +49,34 @@ it('makes the page selection searchable', function () {
     $this->actingAs($editor)->get(route('pages.copy', $page))->assertSee('data-searchable', false);
     $this->actingAs($editor)->get(route('import.create', $page->space))->assertSee('data-searchable', false);
 });
+
+it('marks the edit form as unsaved after a rejected save, so leaving it warns', function () {
+    $editor = member();
+    $page = page(space([[$editor, SpaceRole::Editor]]), ['title' => 'A', 'content' => 'eins']);
+    $form = route('pages.edit', $page);
+
+    $this->actingAs($editor)->get($form)->assertSee('data-unsaved-guard', false)->assertDontSee('data-unsaved="1"', false);
+
+    $this->actingAs($editor)->from($form)->followingRedirects()
+        ->put(route('pages.update', $page), ['title' => 'A', 'content' => 'mein Text', 'version' => 0])
+        ->assertSee('data-unsaved="1"', false)->assertSee('mein Text');
+});
+
+it('shows a message after saving with the inline editor', function () {
+    $editor = member();
+    $page = page(space([[$editor, SpaceRole::Editor]]), ['title' => 'A', 'content' => 'eins']);
+
+    $this->actingAs($editor)
+        ->putJson(route('pages.update', $page), ['title' => 'A', 'content' => 'zwei', 'version' => 1])
+        ->assertOk()->assertJsonPath('url', $page->url());
+    $this->actingAs($editor)->get($page->url())->assertSee(__('Page saved.'));
+});
+
+it('labels the title and search fields visibly', function () {
+    $editor = member();
+    $space = space([[$editor, SpaceRole::Editor]]);
+
+    $this->actingAs($editor)->get(route('pages.create', $space))->assertSee('<label for="title" class="label">', false);
+    $this->actingAs($editor)->get(route('search'))->assertSee('<label for="q" class="label">', false);
+    $this->actingAs($editor)->get(route('home'))->assertSee('<label for="home-search" class="label">', false);
+});

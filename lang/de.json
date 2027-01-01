@@ -612,5 +612,11 @@
     "Deleted: name, e-mail address, profile picture, passkeys, authenticator app, favorites and connected AI apps.": "Gelöscht werden: Name, E-Mail-Adresse, Profilbild, Passkeys, Authenticator-App, Favoriten und verbundene KI-Apps.",
     "Kept: pages and attachments you created. They no longer show your name.": "Erhalten bleiben: Seiten und Anhänge, die du erstellt hast. Dein Name steht dort nicht mehr als Autor.",
     "Your entries in the activity log stay without your name and e-mail address.": "Deine Einträge im Aktivitätsprotokoll bleiben ohne Name und E-Mail-Adresse erhalten.",
-    "You are the only active administrator. Make somebody else an administrator first, then you can delete your account.": "Du bist der einzige aktive Administrator. Mach zuerst jemand anderen zum Administrator, dann kannst du dein Konto löschen."
+    "You are the only active administrator. Make somebody else an administrator first, then you can delete your account.": "Du bist der einzige aktive Administrator. Mach zuerst jemand anderen zum Administrator, dann kannst du dein Konto löschen.",
+    "Copying failed. Please select the text and copy it yourself.": "Das Kopieren hat nicht geklappt. Bitte markiere den Text und kopiere ihn selbst.",
+    "The editor could not be opened. Please reload the page and try again.": "Der Editor konnte nicht geöffnet werden. Bitte lade die Seite neu und versuche es noch einmal.",
+    "Uploading … :percent %": "Wird hochgeladen … :percent %",
+    "Upload progress": "Fortschritt beim Hochladen",
+    "The upload failed. Please try again.": "Das Hochladen hat nicht geklappt. Bitte versuche es noch einmal.",
+    "Together the files are too large. Please upload fewer at once.": "Zusammen sind die Dateien zu groß. Bitte lade weniger auf einmal hoch."
 }

@@ -1,3 +1,4 @@
+import { fetchText } from './clipboard'
 import { confirmDialog } from './confirm-dialog'
 import { createRichEditor, markdownOf, slashLabelsFrom } from './tiptap'
 
@@ -14,9 +15,7 @@ export async function startInlineEdit(article, clickEvent) {
     const csrf = document.querySelector('meta[name="csrf-token"]')?.content || ''
     const d = article.dataset
 
-    const response = await fetch(d.markdownUrl, { headers: { Accept: 'text/plain' } })
-    if (!response.ok) return
-    const markdown = await response.text()
+    const markdown = await fetchText(d.markdownUrl) // a failure is reported by the caller (app.js)
 
     // Same width as the article, so the clicked position roughly matches.
     const clickPoint = clickEvent ? { left: clickEvent.clientX, top: clickEvent.clientY } : null
@@ -28,6 +27,12 @@ export async function startInlineEdit(article, clickEvent) {
     const editor = createRichEditor(mount, { content: markdown, placeholder: d.placeholder || '', slashLabels: slashLabelsFrom(article) })
     let dirty = false
     let saving = false
+    const introduction = status.textContent
+    const setStatus = (message, error = false) => {
+        status.textContent = message
+        status.classList.toggle('text-red-700', error)
+        status.classList.toggle('font-medium', error)
+    }
     editor.on('update', () => { dirty = true })
 
     const position = clickPoint ? editor.view.posAtCoords(clickPoint) : null
@@ -35,6 +40,7 @@ export async function startInlineEdit(article, clickEvent) {
 
     const stop = () => {
         editor.destroy()
+        setStatus(introduction)
         mount.hidden = true
         mount.innerHTML = ''
         bar.hidden = true
@@ -53,21 +59,21 @@ export async function startInlineEdit(article, clickEvent) {
         if (saving) return
         if (!dirty) { stop(); return }
         saving = true
-        status.textContent = d.msgSaving
+        setStatus(d.msgSaving)
         try {
             const result = await fetch(d.updateUrl, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': csrf },
                 body: JSON.stringify({ title: d.title, content: markdownOf(editor), labels: d.labels, version: Number(d.version) }),
             })
-            if (result.status === 409) { status.textContent = d.msgConflict; saving = false; return }
+            if (result.status === 409) { setStatus(d.msgConflict, true); saving = false; return }
             if (!result.ok) throw new Error(`HTTP ${result.status}`)
             const { url } = await result.json()
             dirty = false
             window.location.href = url
         } catch (error) {
             console.warn(error)
-            status.textContent = d.msgError
+            setStatus(d.msgError, true)
             saving = false
         }
     }

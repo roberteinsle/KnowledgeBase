@@ -15,7 +15,6 @@ export function mountEditor(root) {
 
     let editor = null
     let richMode = false
-    let dirty = false
     // Placeholders for empty lines/selections, translated by the page.
     const L = { text: 'text', code: 'code', heading: 'Heading', item: 'Item', quote: 'Quote', link: 'link', ...JSON.parse(root.dataset.placeholders || '{}') }
 
@@ -47,7 +46,7 @@ export function mountEditor(root) {
     }
 
     const changed = () => {
-        dirty = true
+        form.dataset.unsaved = '1' // see unsaved.js
         if (!richMode) renderPreview()
     }
     source.addEventListener('input', changed)
@@ -170,7 +169,7 @@ export function mountEditor(root) {
                 editor.on('update', () => {
                     if (richMode) {
                         source.value = markdownOf(editor)
-                        dirty = true
+                        form.dataset.unsaved = '1'
                     }
                 })
                 // Paste Markdown text as formatted content.
@@ -204,10 +203,6 @@ export function mountEditor(root) {
         commands[button.dataset.cmd]?.()
     })
     modeToggle.addEventListener('click', () => setMode(!richMode))
-
-    // Warn before leaving with unsaved changes.
-    form.addEventListener('submit', () => { dirty = false })
-    window.addEventListener('beforeunload', (event) => { if (dirty) event.preventDefault() })
 
     toolbar.hidden = false
     setMode(false)

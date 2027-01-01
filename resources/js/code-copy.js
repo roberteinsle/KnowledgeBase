@@ -1,3 +1,5 @@
+import { copyText } from './clipboard'
+
 /**
  * Adds a "Copy" button to every code block in rendered content
  * (containers marked with data-code-copy).
@@ -22,13 +24,9 @@ export function initCodeCopy() {
             button.setAttribute('aria-label', label)
             button.addEventListener('click', async () => {
                 const text = (pre.querySelector('code') || pre).innerText
-                try {
-                    await navigator.clipboard.writeText(text)
-                    button.textContent = copied
-                    setTimeout(() => { button.textContent = label }, 1500)
-                } catch (error) {
-                    console.warn('Copy failed', error)
-                }
+                if (!(await copyText(text))) return
+                button.textContent = copied
+                setTimeout(() => { button.textContent = label }, 1500)
             })
             wrapper.appendChild(button)
         })

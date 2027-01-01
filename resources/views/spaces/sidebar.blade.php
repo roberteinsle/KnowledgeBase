@@ -13,8 +13,8 @@
             <div x-cloak x-show="open" @click.outside="open = false"
                  class="absolute inset-x-0 z-30 mt-1 rounded-lg border border-slate-200 bg-white shadow-lg">
                 <div class="border-b border-slate-100 p-2">
-                    <label for="space-filter" class="sr-only">{{ __('Search spaces') }}</label>
-                    <input id="space-filter" x-ref="filter" x-model="q" type="search" class="input" placeholder="{{ __('Search spaces') }}" autocomplete="off">
+                    <label for="space-filter" class="label">{{ __('Search spaces') }}</label>
+                    <input id="space-filter" x-ref="filter" x-model="q" type="search" class="input" autocomplete="off">
                 </div>
                 <ul class="max-h-80 overflow-y-auto py-1" role="listbox" aria-label="{{ __('Spaces') }}">
                     @foreach ($spaces as $space)
@@ -60,8 +60,8 @@
             <p class="px-2 py-1 text-sm text-slate-500">{{ __('You do not have access to any space yet.') }}</p>
         @else
             @if ($spaces->count() > 8)
-                <label for="space-filter" class="sr-only">{{ __('Search spaces') }}</label>
-                <input id="space-filter" x-model="q" type="search" class="input mb-2" placeholder="{{ __('Search spaces') }}" autocomplete="off">
+                <label for="space-filter" class="label">{{ __('Search spaces') }}</label>
+                <input id="space-filter" x-model="q" type="search" class="input mb-2" autocomplete="off">
             @endif
             <ul class="space-y-0.5">
                 @foreach ($spaces as $space)

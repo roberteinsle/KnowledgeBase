@@ -1,10 +1,12 @@
 <x-layouts.app :title="__('Search')">
     <h1 class="mb-4 text-2xl font-semibold">{{ __('Search') }}</h1>
-    <form action="{{ route('search') }}" method="get" role="search" class="mb-8 flex max-w-2xl gap-2">
-        <label for="q" class="sr-only">{{ __('Search term') }}</label>
+    <form action="{{ route('search') }}" method="get" role="search" class="mb-8 max-w-2xl">
+        <label for="q" class="label">{{ __('Search term') }}</label>
+        <div class="flex gap-2">
         <input id="q" name="q" type="search" value="{{ $query->raw }}" maxlength="200" autofocus class="input" placeholder="{{ __('Search pages and attachments') }}">
         @if ($space) <input type="hidden" name="space" value="{{ $space->slug }}"> @endif
         <button type="submit" class="btn-primary"><x-kb-icon name="search" class="size-4" /><span class="sr-only sm:not-sr-only">{{ __('Search') }}</span></button>
+        </div>
     </form>
 
     @if ($space)

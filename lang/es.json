@@ -612,5 +612,11 @@
     "Deleted: name, e-mail address, profile picture, passkeys, authenticator app, favorites and connected AI apps.": "Se eliminan: nombre, dirección de correo, foto de perfil, llaves de acceso, app de autenticación, favoritos y aplicaciones de IA conectadas.",
     "Kept: pages and attachments you created. They no longer show your name.": "Se conservan: las páginas y los archivos adjuntos que creaste. Tu nombre ya no aparece como autor.",
     "Your entries in the activity log stay without your name and e-mail address.": "Tus entradas en el registro de actividad se conservan sin tu nombre ni tu dirección de correo.",
-    "You are the only active administrator. Make somebody else an administrator first, then you can delete your account.": "Eres el único administrador activo. Nombra primero a otro administrador y después podrás eliminar tu cuenta."
+    "You are the only active administrator. Make somebody else an administrator first, then you can delete your account.": "Eres el único administrador activo. Nombra primero a otro administrador y después podrás eliminar tu cuenta.",
+    "Copying failed. Please select the text and copy it yourself.": "No se pudo copiar. Selecciona el texto y cópialo manualmente.",
+    "The editor could not be opened. Please reload the page and try again.": "No se pudo abrir el editor. Recarga la página e inténtalo de nuevo.",
+    "Uploading … :percent %": "Subiendo … :percent %",
+    "Upload progress": "Progreso de la subida",
+    "The upload failed. Please try again.": "No se pudo subir. Inténtalo de nuevo.",
+    "Together the files are too large. Please upload fewer at once.": "Juntos, los archivos son demasiado grandes. Sube menos a la vez."
 }
