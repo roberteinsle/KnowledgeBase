@@ -1,3 +1,5 @@
+import { toast } from './toast'
+
 /**
  * Sidebar page tree: expand/collapse (remembered per space), the shared "⋮"
  * menu and drag & drop (before / after / inside).
@@ -74,7 +76,10 @@ function initMenu(tree) {
         wrapper.innerHTML = html.trim()
         menu = wrapper.firstElementChild
         menu.dataset.for = item.dataset.pageId
-        menu.dataset.pageUrl = new URL(item.dataset.url, window.location.origin).href
+        // Copy the readable URL of the page; the permalink from the template is the fallback.
+        const copyUrl = menu.querySelector('[data-copy-url]')
+        if (copyUrl && item.dataset.url) copyUrl.dataset.copyUrl = new URL(item.dataset.url, window.location.origin).href
+        menu.addEventListener('kb:copied', () => setTimeout(close, 800))
 
         if (item.dataset.favorite === '1') {
             menu.querySelectorAll('[data-active-label]').forEach((el) => {
@@ -92,27 +97,6 @@ function initMenu(tree) {
 
     document.addEventListener('click', (event) => {
         if (!menu) return
-        const fetchCopy = event.target.closest('[data-copy-fetch]')
-        if (fetchCopy && menu.contains(fetchCopy)) {
-            fetch(fetchCopy.dataset.copyFetch, { headers: { Accept: 'text/plain' } })
-                .then((response) => (response.ok ? response.text() : Promise.reject(response.status)))
-                .then((text) => navigator.clipboard.writeText(text))
-                .then(() => {
-                    fetchCopy.lastChild.textContent = ` ${tree.dataset.contentCopiedLabel}`
-                    setTimeout(close, 800)
-                })
-                .catch((error) => console.warn('Copy failed', error))
-            return
-        }
-        const copy = event.target.closest('[data-copy-url]')
-        if (copy && menu.contains(copy)) {
-            // The readable URL of the page; the permalink from the template is the fallback.
-            navigator.clipboard?.writeText(menu.dataset.pageUrl || copy.dataset.copyUrl).then(() => {
-                copy.lastChild.textContent = ` ${tree.dataset.copiedLabel}`
-                setTimeout(close, 800)
-            })
-            return
-        }
         if (!menu.contains(event.target) && !event.target.closest('[data-page-menu]')) close()
     })
     document.addEventListener('keydown', (event) => { if (event.key === 'Escape') close() })
@@ -197,7 +181,8 @@ function initDragAndDrop(tree) {
             if (!response.ok) throw new Error(`HTTP ${response.status}`)
         } catch (error) {
             console.warn(error)
-            window.alert(tree.dataset.moveError)
+            toast(tree.dataset.moveError, { error: true })
+            return // nothing has changed
         }
         // Reload so the tree, breadcrumbs and positions all come from the server.
         window.location.reload()

@@ -84,6 +84,10 @@ Modules: `Workspace` (settings, users, home page), `Auth` (magic link, passkeys,
 **Forms and touch (resources/js):**
 - `forms.js` handles every form in the frontend: `data-confirm` (question, up to the first "?" is the heading) with `data-confirm-action` (button label naming the action) and `data-confirm-danger` opens the app's own dialog (`confirm-dialog.js`), never `window.confirm`. POST forms are locked and show "Please wait …" (`data-busy-label` overrides it) so a second tap cannot submit twice.
 - Validation errors belong at the field: `<x-field-error name="…" />` plus `aria-invalid`/`aria-describedby` on the field. `<x-flash>` only shows errors no field on the page has shown.
+- Messages from JavaScript go through `toast()` (`toast.js`; errors stay until closed), never `window.alert` and never only the console. Copying uses `copyText()`/`data-copy-url`/`data-copy-fetch` (`clipboard.js`), which reports failures itself.
+- `data-unsaved-guard` (`unsaved.js`) warns before leaving a form with unsaved changes; the server sets `data-unsaved` when it shows rejected input again, scripts that change a field without an `input` event set it themselves.
+- `data-upload` (`upload.js`) uploads with a progress bar; the controller answers JSON requests with the `url` to open next and flashes the status message.
+- Text and search fields have a visible label (`label`); a placeholder is only an example.
 - Long selects: `data-searchable` turns a `<select>` with more than 8 options into a searchable field (`searchable-select.js`).
 - The `touch:` variant (coarse pointer or below 48rem) gives tap areas of at least 44 px (`btn`, `input`, `tap`, `tap-row`) and 16 px text in fields. Inline editing is off on touch screens.
 

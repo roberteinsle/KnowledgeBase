@@ -5,6 +5,7 @@ namespace App\Modules\Pages\Http\Controllers;
 use App\Modules\Pages\Models\Attachment;
 use App\Modules\Pages\Models\Page;
 use App\Modules\Pages\Services\AttachmentService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -13,7 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class AttachmentController
 {
-    public function store(Request $request, Page $page, AttachmentService $attachments): RedirectResponse
+    public function store(Request $request, Page $page, AttachmentService $attachments): RedirectResponse|JsonResponse
     {
         Gate::authorize('update', $page);
 
@@ -21,10 +22,19 @@ class AttachmentController
         $request->validate([
             'files' => ['required', 'array', 'max:10'],
             'files.*' => ['file', 'max:'.$config['max_kb'], 'mimes:'.implode(',', $config['mimes'])],
+        ], [], [
+            'files.*' => __('File'),
         ]);
 
         foreach ($request->file('files') as $file) {
             $attachments->storeUpload($page, $file, $request->user());
+        }
+
+        // Upload with progress bar (resources/js/upload.js): the message appears on the page opened next.
+        if ($request->expectsJson()) {
+            $request->session()->flash('status', __('Attachment uploaded.'));
+
+            return response()->json(['url' => $page->url()], 201);
         }
 
         return back()->with('status', __('Attachment uploaded.'));

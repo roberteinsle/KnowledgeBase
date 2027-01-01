@@ -7,7 +7,7 @@
     </div>
 
     <form action="{{ route('search') }}" method="get" role="search" class="mb-8 md:hidden">
-        <label for="home-search" class="sr-only">{{ __('Search') }}</label>
+        <label for="home-search" class="label">{{ __('Search') }}</label>
         <input id="home-search" name="q" type="search" class="input" maxlength="200" placeholder="{{ __('Search pages and attachments') }}">
     </form>
 

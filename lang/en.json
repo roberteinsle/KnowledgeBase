@@ -612,5 +612,11 @@
     "Deleted: name, e-mail address, profile picture, passkeys, authenticator app, favorites and connected AI apps.": "Deleted: name, e-mail address, profile picture, passkeys, authenticator app, favorites and connected AI apps.",
     "Kept: pages and attachments you created. They no longer show your name.": "Kept: pages and attachments you created. They no longer show your name.",
     "Your entries in the activity log stay without your name and e-mail address.": "Your entries in the activity log stay without your name and e-mail address.",
-    "You are the only active administrator. Make somebody else an administrator first, then you can delete your account.": "You are the only active administrator. Make somebody else an administrator first, then you can delete your account."
+    "You are the only active administrator. Make somebody else an administrator first, then you can delete your account.": "You are the only active administrator. Make somebody else an administrator first, then you can delete your account.",
+    "Copying failed. Please select the text and copy it yourself.": "Copying failed. Please select the text and copy it yourself.",
+    "The editor could not be opened. Please reload the page and try again.": "The editor could not be opened. Please reload the page and try again.",
+    "Uploading … :percent %": "Uploading … :percent %",
+    "Upload progress": "Upload progress",
+    "The upload failed. Please try again.": "The upload failed. Please try again.",
+    "Together the files are too large. Please upload fewer at once.": "Together the files are too large. Please upload fewer at once."
 }

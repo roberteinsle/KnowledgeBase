@@ -145,6 +145,9 @@ class PageController
         $pages->update($page, $data['title'], $data['content'] ?? '', $request->user(), LabelNormalizer::normalize($data['labels'] ?? ''));
 
         if ($request->expectsJson()) {
+            // The inline editor opens the page next, the message appears there.
+            $request->session()->flash('status', __('Page saved.'));
+
             return response()->json(['version' => $page->version, 'url' => $page->url()]);
         }
 

@@ -27,16 +27,14 @@
                         @php($classes = 'tap-row flex w-full items-center gap-2 px-4 py-2 text-left text-sm '.($item->danger ? 'text-red-700 hover:bg-red-50' : 'hover:bg-slate-50'))
                         @if ($item->danger) <div class="my-1 border-t border-slate-100"></div> @endif
                         @if ($item->kind === \App\Core\Navigation\MenuItem::COPY)
-                            <button type="button" role="menuitem" class="{{ $classes }}" x-data="{ done: false }"
-                                    @click="navigator.clipboard?.writeText(@js($page->url())).then(() => done = true)">
+                            <button type="button" role="menuitem" class="{{ $classes }}" data-copy-url="{{ $page->url() }}" data-copied-label="{{ __('Link copied') }}">
                                 <x-kb-icon :name="$item->icon" class="size-4 text-slate-500" />
-                                <span x-text="done ? @js(__('Link copied')) : @js(__($item->label))">{{ __($item->label) }}</span>
+                                <span data-label>{{ __($item->label) }}</span>
                             </button>
                         @elseif ($item->kind === \App\Core\Navigation\MenuItem::COPY_CONTENT)
-                            <button type="button" role="menuitem" class="{{ $classes }}" x-data="{ done: false }"
-                                    @click="fetch(@js($url), { headers: { Accept: 'text/plain' } }).then((r) => r.text()).then((t) => navigator.clipboard.writeText(t)).then(() => done = true)">
+                            <button type="button" role="menuitem" class="{{ $classes }}" data-copy-fetch="{{ $url }}" data-copied-label="{{ __('Content copied') }}">
                                 <x-kb-icon :name="$item->icon" class="size-4 text-slate-500" />
-                                <span x-text="done ? @js(__('Content copied')) : @js(__($item->label))">{{ __($item->label) }}</span>
+                                <span data-label>{{ __($item->label) }}</span>
                             </button>
                         @elseif (in_array($item->kind, [\App\Core\Navigation\MenuItem::POST, \App\Core\Navigation\MenuItem::DELETE], true))
                             <form method="post" action="{{ $url }}" @if ($item->confirm) data-confirm="{{ __($item->confirm) }}" data-confirm-action="{{ __($item->label) }}" @if ($item->danger) data-confirm-danger @endif @endif>
@@ -78,7 +76,7 @@
     @can('update', $page)
         {{-- Inline editing: click into the text; "/" opens the block menu (resources/js/inline-editor.js). --}}
         <div data-inline-bar hidden class="sticky top-14 z-20 -mx-4 mb-4 flex flex-wrap items-center justify-between gap-2 border-y border-indigo-100 bg-indigo-50/95 px-4 py-2 backdrop-blur md:-mx-8 md:px-8">
-            <p class="text-sm text-indigo-900" data-inline-status>{{ __('Editing – type / for blocks. Ctrl+S saves, Esc cancels.') }}</p>
+            <p class="text-sm text-indigo-900" data-inline-status role="status">{{ __('Editing – type / for blocks. Ctrl+S saves, Esc cancels.') }}</p>
             <div class="flex gap-2">
                 <button type="button" class="btn-ghost" data-inline-cancel>{{ __('Cancel') }}</button>
                 <button type="button" class="btn-primary" data-inline-save>{{ __('Save') }}</button>
@@ -102,6 +100,7 @@
                  data-msg-saving="{{ __('Saving …') }}"
                  data-msg-conflict="{{ __('This page was changed by someone else while you were editing. Copy your changes, reload and try again.') }}"
                  data-msg-error="{{ __('The page could not be saved.') }}"
+                 data-msg-open-error="{{ __('The editor could not be opened. Please reload the page and try again.') }}"
                  data-msg-discard="{{ __('Discard your changes?') }}"
                  data-label-discard="{{ __('Discard') }}"
              @endcan class="min-w-0 flex-1 kb-prose prose prose-slate max-w-none prose-headings:scroll-mt-20 prose-a:text-indigo-700 prose-img:rounded-md prose-table:text-sm">
@@ -161,11 +160,19 @@
         @endif
 
         @can('update', $page)
-            <form method="post" action="{{ route('attachments.store', $page) }}" enctype="multipart/form-data" class="mt-3 flex flex-wrap items-center gap-2">
+            <form method="post" action="{{ route('attachments.store', $page) }}" enctype="multipart/form-data" class="mt-3 flex flex-wrap items-center gap-2" data-upload
+                  data-msg-progress="{{ __('Uploading … :percent %') }}" data-msg-error="{{ __('The upload failed. Please try again.') }}"
+                  data-msg-too-large="{{ __('Together the files are too large. Please upload fewer at once.') }}">
                 @csrf
                 <label for="files" class="sr-only">{{ __('Files') }}</label>
                 <input id="files" name="files[]" type="file" multiple required @if ($errors->has('files') || $errors->has('files.*')) aria-invalid="true" aria-describedby="files-error" @endif class="tap-row text-sm file:mr-3 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:text-sm">
                 <button type="submit" class="btn-secondary"><x-kb-icon name="upload" class="size-4" /> {{ __('Upload') }}</button>
+                {{-- Filled by resources/js/upload.js --}}
+                <div data-upload-progress hidden class="flex w-full max-w-md items-center gap-3">
+                    <progress max="100" value="0" aria-label="{{ __('Upload progress') }}" class="h-2 min-w-0 flex-1 appearance-none overflow-hidden rounded-full border-0 bg-slate-200 [&::-webkit-progress-bar]:bg-slate-200 [&::-webkit-progress-value]:bg-indigo-600 [&::-moz-progress-bar]:bg-indigo-600"></progress>
+                    <span data-upload-text class="shrink-0 text-sm tabular-nums text-slate-600"></span>
+                </div>
+                <p data-upload-error id="files-upload-error" hidden role="alert" class="flex w-full items-start gap-1.5 text-sm text-red-700"><x-kb-icon name="warning" class="mt-0.5 size-4 shrink-0" /><span></span></p>
             </form>
             <x-field-error name="files" />
         @endcan

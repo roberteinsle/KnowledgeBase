@@ -36,6 +36,22 @@ it('rejects disallowed file types and oversized files', function () {
     expect(Attachment::count())->toBe(0);
 });
 
+it('answers an upload with progress bar in JSON and shows the message on the next page', function () {
+    $this->actingAs($this->editor)
+        ->post(route('attachments.store', $this->page), ['files' => [UploadedFile::fake()->create('Handbuch.pdf', 10, 'application/pdf')]], ['Accept' => 'application/json'])
+        ->assertCreated()->assertJsonPath('url', $this->page->url());
+    $this->actingAs($this->editor)->get($this->page->url())->assertSee(__('Attachment uploaded.'));
+
+    $this->actingAs($this->editor)
+        ->post(route('attachments.store', $this->page), ['files' => [UploadedFile::fake()->create('shell.php', 1, 'application/x-php')]], ['Accept' => 'application/json'])
+        ->assertUnprocessable()->assertJsonValidationErrors(['files.0' => __('File')]);
+    $this->actingAs(member())
+        ->post(route('attachments.store', $this->page), ['files' => [UploadedFile::fake()->create('a.pdf', 1, 'application/pdf')]], ['Accept' => 'application/json'])
+        ->assertForbidden();
+
+    expect(Attachment::count())->toBe(1);
+});
+
 it('serves attachments only to users who may read the page', function () {
     $attachment = app(AttachmentService::class)->storeContents($this->page, 'notiz.txt', 'Hallo', $this->editor);
 
