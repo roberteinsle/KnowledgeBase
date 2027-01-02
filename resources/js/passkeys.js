@@ -1,4 +1,5 @@
 import { Passkeys } from '@laravel/passkeys'
+import { busyButton } from './busy'
 
 const show = (element) => element.removeAttribute('hidden')
 
@@ -13,15 +14,22 @@ const fail = (root, error) => {
 
 const isCancelled = (error) => error?.name === 'NotAllowedError' || error?.name === 'AbortError'
 
-// Locked while the browser dialog is open, so a second tap does not start another one.
+/**
+ * Locked and busy while the browser dialog is open and the server answers, so
+ * a second tap does not start another one. Stays busy when the action returns
+ * true: the next page is already loading.
+ */
 const onClick = (root, selector, action) => {
     const button = root.querySelector(selector)
     button?.addEventListener('click', async () => {
+        const release = busyButton(button)
         button.disabled = true
+        root.querySelector('[data-passkey-error]')?.classList.add('hidden') // from an earlier attempt
+        let leaving = false
         try {
-            await action()
+            leaving = await action()
         } finally {
-            button.disabled = false
+            if (!leaving) release()
         }
     })
 }
@@ -36,6 +44,7 @@ export function initPasskeys() {
             try {
                 const response = await Passkeys.verify()
                 window.location.href = response?.redirect || '/'
+                return true
             } catch (error) {
                 if (!isCancelled(error)) fail(root, error)
             }
@@ -51,6 +60,7 @@ export function initPasskeys() {
                     routes: { options: '/passkeys/confirm/options', submit: '/passkeys/confirm' },
                 })
                 window.location.href = response?.redirect || '/'
+                return true
             } catch (error) {
                 if (!isCancelled(error)) fail(root, error)
             }
@@ -65,11 +75,12 @@ export function initPasskeys() {
             try {
                 await Passkeys.register({ name: name.slice(0, 255) })
                 window.location.href = root.dataset.redirect || window.location.href
+                return true
             } catch (error) {
                 // 423: the confirmation window has expired → confirm first.
                 if (error?.status === 423 || error?.response?.status === 423) {
                     window.location.href = root.dataset.confirmUrl || '/confirm'
-                    return
+                    return true
                 }
                 if (!isCancelled(error)) fail(root, error)
             }

@@ -618,5 +618,13 @@
     "Uploading … :percent %": "Uploading … :percent %",
     "Upload progress": "Upload progress",
     "The upload failed. Please try again.": "The upload failed. Please try again.",
-    "Together the files are too large. Please upload fewer at once.": "Together the files are too large. Please upload fewer at once."
+    "Together the files are too large. Please upload fewer at once.": "Together the files are too large. Please upload fewer at once.",
+    "The download is being prepared …": "The download is being prepared …",
+    "Opening the editor …": "Opening the editor …",
+    "Moving the page …": "Moving the page …",
+    "The preview could not be updated. It tries again as soon as you type.": "The preview could not be updated. It tries again as soon as you type.",
+    "Loading the preview …": "Loading the preview …",
+    "Importing …": "Importing …",
+    "The import failed. Please try again.": "The import failed. Please try again.",
+    "The file is too large. Maximum size: :size MB": "The file is too large. Maximum size: :size MB"
 }

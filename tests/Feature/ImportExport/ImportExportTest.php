@@ -158,3 +158,30 @@ it('exports a space as ZIP that imports again with the same structure', function
     expect($newChild->content)->toContain('/pages/'.$newRoot->id);
     expect($newChild->attachments()->count())->toBe(1);
 });
+
+it('answers a file import with progress bar in JSON and shows the message on the next page', function () {
+    $upload = fn (UploadedFile $file) => $this->actingAs($this->editor)
+        ->post(route('import.store', $this->space), ['mode' => 'file', 'file' => $file], ['Accept' => 'application/json']);
+
+    $response = $upload(UploadedFile::fake()->createWithContent('notiz.md', "# Notiz\n\nInhalt"))->assertCreated();
+    $page = Page::query()->sole();
+    $response->assertJsonPath('url', $page->url());
+    $this->get($page->url())->assertSee(trans_choice('{1} One page imported.|[2,*] :count pages imported.', 1));
+
+    $upload(UploadedFile::fake()->create('shell.php', 1))->assertUnprocessable()->assertJsonValidationErrors('file');
+    $this->actingAs(member())
+        ->post(route('import.store', $this->space), ['mode' => 'file', 'file' => UploadedFile::fake()->createWithContent('a.md', 'A')], ['Accept' => 'application/json'])
+        ->assertForbidden();
+    expect(Page::count())->toBe(1);
+});
+
+it('marks every export entry in the menus as a download', function () {
+    $page = page($this->space, user: $this->editor);
+
+    $html = $this->actingAs($this->editor)->get($page->url())->assertOk()->getContent();
+
+    // Space menu, page menu in the tree and "More" on the page.
+    preg_match_all('#<a [^>]*href="[^"]*/export/[^"]*"[^>]*>#', $html, $links);
+    expect(count($links[0]))->toBeGreaterThan(2)
+        ->and($links[0])->each->toContain('data-download=');
+});

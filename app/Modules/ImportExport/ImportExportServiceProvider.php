@@ -38,12 +38,12 @@ class ImportExportServiceProvider extends ServiceProvider
 
         $order = 20;
         foreach ($exporters->forScope('space') as $exporter) {
-            $menus->add('space.pages', new MenuItem('export-'.$exporter->key(), $exporter->label(), 'download', fn ($slug) => route('export.space', [$slug, $exporter->key()]), order: $order++));
+            $menus->add('space.pages', new MenuItem('export-'.$exporter->key(), $exporter->label(), 'download', fn ($slug) => route('export.space', [$slug, $exporter->key()]), kind: MenuItem::DOWNLOAD, order: $order++));
         }
 
         $order = 30;
         foreach ($exporters->forScope('page') as $exporter) {
-            $menus->add('page', new MenuItem('export-'.$exporter->key(), $exporter->label(), 'download', fn ($id) => route('export.page', [$id, $exporter->key()]), order: $order++));
+            $menus->add('page', new MenuItem('export-'.$exporter->key(), $exporter->label(), 'download', fn ($id) => route('export.page', [$id, $exporter->key()]), kind: MenuItem::DOWNLOAD, order: $order++));
         }
     }
 }

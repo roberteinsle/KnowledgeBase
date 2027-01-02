@@ -1,4 +1,4 @@
-import { toast } from './toast'
+import { busyToast, toast } from './toast'
 
 /**
  * Sidebar page tree: expand/collapse (remembered per space), the shared "⋮"
@@ -172,6 +172,7 @@ function initDragAndDrop(tree) {
             writeOpen(tree, state)
         }
 
+        const done = busyToast(tree.dataset.moveBusy)
         try {
             const response = await fetch(placeUrl.replace('__PAGE__', pageId), {
                 method: 'POST',
@@ -181,6 +182,7 @@ function initDragAndDrop(tree) {
             if (!response.ok) throw new Error(`HTTP ${response.status}`)
         } catch (error) {
             console.warn(error)
+            done()
             toast(tree.dataset.moveError, { error: true })
             return // nothing has changed
         }

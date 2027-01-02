@@ -4,7 +4,9 @@
         {{ __('Upload Markdown files or a ZIP archive (e.g. an Obsidian vault or a Notion export), or paste Markdown directly. Folders become sub-pages, images become attachments, a title from the front matter or the first heading becomes the page title.') }}
     </p>
 
-    <form method="post" action="{{ route('import.store', $space) }}" enctype="multipart/form-data" class="max-w-3xl space-y-6"
+    <form method="post" action="{{ route('import.store', $space) }}" enctype="multipart/form-data" class="max-w-3xl space-y-6" data-upload
+          data-msg-progress="{{ __('Uploading … :percent %') }}" data-msg-processing="{{ __('Importing …') }}" data-msg-error="{{ __('The import failed. Please try again.') }}"
+          data-msg-too-large="{{ __('The file is too large. Maximum size: :size MB', ['size' => intdiv(config('knowledgebase.import.max_kb'), 1024)]) }}"
           x-data="{ mode: '{{ old('mode', 'file') }}' }">
         @csrf
 
@@ -32,6 +34,7 @@
             <input id="file" name="file" type="file" accept="{{ collect($extensions)->map(fn ($e) => '.'.$e)->implode(',') }}" @if ($errors->has('file') || $errors->has('file.*')) aria-invalid="true" aria-describedby="file-error" @endif
                    class="tap-row text-sm file:mr-3 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:text-sm">
             <x-field-error name="file" />
+            <x-upload-progress name="file" />
             <ul class="list-disc pl-5 text-xs text-slate-500">
                 @foreach ($importers as $importer)
                     <li>{{ __($importer->label()) }}: {{ collect($importer->extensions())->map(fn ($e) => '.'.$e)->implode(', ') }}</li>

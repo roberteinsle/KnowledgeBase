@@ -1,3 +1,4 @@
+import { toast } from './toast'
 import { createRichEditor, markdownOf, slashLabelsFrom } from './tiptap'
 
 /**
@@ -35,12 +36,21 @@ export function mountEditor(root) {
                     },
                     body: JSON.stringify({ content: source.value }),
                 })
-                if (!response.ok || request !== previewRequest) return
+                if (request !== previewRequest) return
+                if (!response.ok || response.redirected) throw new Error(`HTTP ${response.status}`)
                 const { html } = await response.json()
                 // Escaped and sanitised by the server-side renderer.
                 preview.innerHTML = html.trim() !== '' ? html : `<p class="text-slate-400">${root.dataset.previewEmpty}</p>`
             } catch (error) {
                 console.warn('Preview failed', error)
+                if (request !== previewRequest || preview.querySelector('[data-preview-error]')) return
+                // The last good preview stays below the message; the next input tries again.
+                const notice = document.createElement('p')
+                notice.dataset.previewError = ''
+                notice.className = 'text-sm font-medium text-red-700'
+                notice.textContent = root.dataset.previewError
+                preview.querySelector('[data-preview-loading]')?.remove()
+                preview.prepend(notice)
             }
         }, delay)
     }
@@ -164,6 +174,7 @@ export function mountEditor(root) {
                     editor = createEditor()
                 } catch (error) {
                     console.warn('Rich editor could not start', error)
+                    toast(root.dataset.msgOpenError, { error: true })
                     return
                 }
                 editor.on('update', () => {
