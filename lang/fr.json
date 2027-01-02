@@ -618,5 +618,13 @@
     "Uploading … :percent %": "Envoi en cours … :percent %",
     "Upload progress": "Progression de l’envoi",
     "The upload failed. Please try again.": "L’envoi a échoué. Veuillez réessayer.",
-    "Together the files are too large. Please upload fewer at once.": "Ensemble, les fichiers sont trop volumineux. Veuillez en envoyer moins à la fois."
+    "Together the files are too large. Please upload fewer at once.": "Ensemble, les fichiers sont trop volumineux. Veuillez en envoyer moins à la fois.",
+    "The download is being prepared …": "Le téléchargement est en préparation …",
+    "Opening the editor …": "Ouverture de l’éditeur …",
+    "Moving the page …": "Déplacement de la page …",
+    "The preview could not be updated. It tries again as soon as you type.": "L’aperçu n’a pas pu être actualisé. Une nouvelle tentative aura lieu dès que vous continuerez à écrire.",
+    "Loading the preview …": "Chargement de l’aperçu …",
+    "Importing …": "Importation …",
+    "The import failed. Please try again.": "L’importation a échoué. Veuillez réessayer.",
+    "The file is too large. Maximum size: :size MB": "Le fichier est trop volumineux. Taille maximale : :size Mo"
 }

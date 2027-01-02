@@ -1,3 +1,4 @@
+import { busyButton } from './busy'
 import { confirmDialog } from './confirm-dialog'
 
 /** Forms: confirmation, busy state (no double submit), focus on the first error. */
@@ -7,13 +8,7 @@ function setBusy(form, button) {
     form.dataset.busy = '1'
     form.setAttribute('aria-busy', 'true')
     if (!button) return
-    busyForms.set(form, { button, nodes: [...button.childNodes], minWidth: button.style.minWidth })
-
-    const iconOnly = button.querySelector('.sr-only') && button.innerText.trim().length <= 1
-    if (!iconOnly) {
-        button.style.minWidth = `${button.offsetWidth}px`
-        button.textContent = form.dataset.busyLabel || document.body.dataset.labelBusy || '…'
-    }
+    busyForms.set(form, busyButton(button, form.dataset.busyLabel))
     // Only after the browser has collected the form data (a disabled button is left out).
     setTimeout(() => { if (form.dataset.busy) button.disabled = true })
 }
@@ -21,11 +16,7 @@ function setBusy(form, button) {
 function release(form) {
     delete form.dataset.busy
     form.removeAttribute('aria-busy')
-    const state = busyForms.get(form)
-    if (!state) return
-    state.button.replaceChildren(...state.nodes)
-    state.button.style.minWidth = state.minWidth
-    state.button.disabled = false
+    busyForms.get(form)?.()
     busyForms.delete(form)
 }
 

@@ -1,5 +1,7 @@
 /**
- * form[data-upload]: sends the files in the background and shows the progress.
+ * form[data-upload]: sends the files in the background and shows the progress
+ * (<x-upload-progress>). A form with a file field that is hidden or empty is
+ * submitted normally (import: pasted text instead of a file).
  * Without JavaScript the form is submitted normally. The server answers with
  * JSON: the URL to open next, or the validation errors.
  */
@@ -39,11 +41,12 @@ export function initUploads() {
         }
 
         form.addEventListener('submit', async (event) => {
+            if (!field.files.length || field.offsetParent === null) return
             event.preventDefault() // before forms.js, which leaves handled forms alone
             if (button.disabled) return
             button.disabled = true
             error.hidden = true
-            document.getElementById('files-error')?.remove() // from an earlier submit without JavaScript
+            document.getElementById(`${field.id}-error`)?.remove() // from an earlier submit without JavaScript
             field.removeAttribute('aria-invalid')
             field.removeAttribute('aria-describedby')
             box.hidden = false
@@ -51,7 +54,7 @@ export function initUploads() {
             const progress = (percent) => {
                 bar.value = percent
                 // Everything sent: the server still checks and stores the files.
-                text.textContent = percent < 100 ? d.msgProgress.replace(':percent', percent) : document.body.dataset.labelBusy
+                text.textContent = percent < 100 ? d.msgProgress.replace(':percent', percent) : d.msgProcessing || document.body.dataset.labelBusy
             }
             progress(0)
 

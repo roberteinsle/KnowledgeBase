@@ -7,6 +7,7 @@ use App\Modules\ImportExport\Services\ImportService;
 use App\Modules\Pages\Models\Page;
 use App\Modules\Pages\Services\PageTree;
 use App\Modules\Spaces\Models\Space;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -27,7 +28,7 @@ class ImportController
         ]);
     }
 
-    public function store(Request $request, Space $space, ImportService $import, ImportRegistry $importers): RedirectResponse
+    public function store(Request $request, Space $space, ImportService $import, ImportRegistry $importers): RedirectResponse|JsonResponse
     {
         Gate::authorize('contribute', $space);
 
@@ -53,12 +54,16 @@ class ImportController
             ? $import->importFile($space, $parent, $request->file('file'), $request->user())
             : $import->importPaste($space, $parent, $data['title'] ?? null, (string) $data['markdown'], $request->user());
 
-        $redirect = $result->firstPage !== null && $result->pages === 1
-            ? redirect()->to($result->firstPage->url())
-            : redirect()->route('spaces.show', $space);
+        $url = $result->firstPage !== null && $result->pages === 1
+            ? $result->firstPage->url()
+            : route('spaces.show', $space);
 
-        return $redirect
-            ->with('status', trans_choice('{1} One page imported.|[2,*] :count pages imported.', $result->pages, ['count' => $result->pages]))
-            ->with('warnings', $result->warnings);
+        // Shown on the page opened next, also after an upload with progress bar (resources/js/upload.js).
+        $request->session()->flash('status', trans_choice('{1} One page imported.|[2,*] :count pages imported.', $result->pages, ['count' => $result->pages]));
+        $request->session()->flash('warnings', $result->warnings);
+
+        return $request->expectsJson()
+            ? response()->json(['url' => $url], 201)
+            : redirect()->to($url);
     }
 }

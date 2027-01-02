@@ -46,7 +46,7 @@
                                 </button>
                             </form>
                         @else
-                            <a role="menuitem" href="{{ $url }}" class="{{ $classes }}"><x-kb-icon :name="$item->icon" class="size-4 text-slate-500" /> {{ __($item->label) }}</a>
+                            <a role="menuitem" href="{{ $url }}" class="{{ $classes }}" @if ($item->kind === \App\Core\Navigation\MenuItem::DOWNLOAD) data-download="{{ __('The download is being prepared …') }}" @endif><x-kb-icon :name="$item->icon" class="size-4 text-slate-500" /> {{ __($item->label) }}</a>
                         @endif
                     @endforeach
                 </div>
@@ -97,6 +97,7 @@
                  data-labels="{{ $page->labels->pluck('name')->implode(', ') }}"
                  data-placeholder="{{ __('Start writing … type / for blocks.') }}"
                  data-slash-labels="{{ json_encode(\App\Modules\Pages\Support\EditorLabels::slash()) }}"
+                 data-msg-opening="{{ __('Opening the editor …') }}"
                  data-msg-saving="{{ __('Saving …') }}"
                  data-msg-conflict="{{ __('This page was changed by someone else while you were editing. Copy your changes, reload and try again.') }}"
                  data-msg-error="{{ __('The page could not be saved.') }}"
@@ -167,12 +168,7 @@
                 <label for="files" class="sr-only">{{ __('Files') }}</label>
                 <input id="files" name="files[]" type="file" multiple required @if ($errors->has('files') || $errors->has('files.*')) aria-invalid="true" aria-describedby="files-error" @endif class="tap-row text-sm file:mr-3 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:text-sm">
                 <button type="submit" class="btn-secondary"><x-kb-icon name="upload" class="size-4" /> {{ __('Upload') }}</button>
-                {{-- Filled by resources/js/upload.js --}}
-                <div data-upload-progress hidden class="flex w-full max-w-md items-center gap-3">
-                    <progress max="100" value="0" aria-label="{{ __('Upload progress') }}" class="h-2 min-w-0 flex-1 appearance-none overflow-hidden rounded-full border-0 bg-slate-200 [&::-webkit-progress-bar]:bg-slate-200 [&::-webkit-progress-value]:bg-indigo-600 [&::-moz-progress-bar]:bg-indigo-600"></progress>
-                    <span data-upload-text class="shrink-0 text-sm tabular-nums text-slate-600"></span>
-                </div>
-                <p data-upload-error id="files-upload-error" hidden role="alert" class="flex w-full items-start gap-1.5 text-sm text-red-700"><x-kb-icon name="warning" class="mt-0.5 size-4 shrink-0" /><span></span></p>
+                <x-upload-progress name="files" />
             </form>
             <x-field-error name="files" />
         @endcan

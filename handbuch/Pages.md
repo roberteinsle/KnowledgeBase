@@ -20,7 +20,7 @@ With the role **Editor** you can drag pages in the tree:
 - onto the **upper or lower edge** of a page – the page is placed before or after it (a line shows where),
 - onto the **middle** of a page – the page becomes its last sub-page (the target page is highlighted).
 
-Sub-pages move along. A page cannot be dragged into its own sub-pages. On a phone or with the keyboard, use **⋮ → Move** instead; with many pages you can type in the position field to search.
+Sub-pages move along. If moving takes a moment, a message at the bottom says so. A page cannot be dragged into its own sub-pages. On a phone or with the keyboard, use **⋮ → Move** instead; with many pages you can type in the position field to search.
 
 ### Page menu (⋮)
 
@@ -55,7 +55,7 @@ With the role **Editor** you can change a page right where you read it: **click 
 
 - Type **/** at the start of a line or after a space to open the block menu: text, heading 1–3, bullet list, numbered list, task list, quote, code block, table, divider, table of contents. Keep typing to filter (e.g. `/quo`), choose with the arrow keys and Enter, close with Esc.
 - Markdown shortcuts work as well (`# `, `- `, `> `, ` ``` `).
-- **Save** or <kbd>Ctrl</kbd>+<kbd>S</kbd> saves (a new version), **Cancel** or <kbd>Esc</kbd> discards the changes.
+- **Save** or <kbd>Ctrl</kbd>+<kbd>S</kbd> saves (a new version), **Cancel** or <kbd>Esc</kbd> discards the changes. While saving, both buttons are locked; if it fails, your text stays and you can save again.
 - Links, buttons and code copying keep working – a click on them does not start editing. Selecting text to copy it does not start editing either.
 
 On phones and tablets a tap into the text does not start editing, so you can read and scroll safely. Use **Edit** there.
@@ -66,7 +66,7 @@ The full editor (**Edit**) is still there for the title, labels and the Markdown
 
 Pages are stored as **Markdown**. This keeps import, export and version comparison lossless.
 
-**Edit** opens the Markdown editor: the source on the left and a **live preview** on the right (on narrow screens below each other). The preview updates while you type and looks exactly like the saved page.
+**Edit** opens the Markdown editor: the source on the left and a **live preview** on the right (on narrow screens below each other). The preview updates while you type and looks exactly like the saved page. If it cannot be updated (e.g. no connection), a message says so and the last preview stays; it tries again as soon as you type.
 
 - Toolbar: bold, italic, strikethrough, code, headings, lists, task lists, quote, code block, table, link, divider, table of contents. In the Markdown editor the buttons insert the Markdown syntax at the cursor or around the selected text; on an empty line they insert a selected placeholder (e.g. "Quote") that you simply type over. Code blocks, tables and the table of contents always go on lines of their own below the current line.
 - **Editor** (on the right of the toolbar) switches to formatted editing without Markdown syntax, with the same **/** block menu as on the page; **Markdown** switches back. Switching alone never changes the content.

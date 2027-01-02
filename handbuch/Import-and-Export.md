@@ -57,6 +57,8 @@ A ZIP archive of Markdown files is imported as a page tree:
 | Pasted text | 500,000 characters |
 | Imports per user and day | 50 |
 
+While a file is uploaded, a bar shows the progress; after that "Importing …" appears until the pages are created.
+
 An import runs completely or not at all: if something fails, nothing is created.
 
 ## Exporting
@@ -79,4 +81,4 @@ _attachments/
     17-logo.png
 ```
 
-Links to other exported pages and to attachments become relative paths, so the archive also works in Obsidian or a Git repository. Anybody who may read may export. Pages in the trash are not exported.
+Links to other exported pages and to attachments become relative paths, so the archive also works in Obsidian or a Git repository. Building an archive can take a moment; a message at the bottom says that the download is being prepared. Anybody who may read may export. Pages in the trash are not exported.

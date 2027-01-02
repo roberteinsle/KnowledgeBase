@@ -618,5 +618,13 @@
     "Uploading … :percent %": "Wird hochgeladen … :percent %",
     "Upload progress": "Fortschritt beim Hochladen",
     "The upload failed. Please try again.": "Das Hochladen hat nicht geklappt. Bitte versuche es noch einmal.",
-    "Together the files are too large. Please upload fewer at once.": "Zusammen sind die Dateien zu groß. Bitte lade weniger auf einmal hoch."
+    "Together the files are too large. Please upload fewer at once.": "Zusammen sind die Dateien zu groß. Bitte lade weniger auf einmal hoch.",
+    "The download is being prepared …": "Der Download wird vorbereitet …",
+    "Opening the editor …": "Editor wird geöffnet …",
+    "Moving the page …": "Seite wird verschoben …",
+    "The preview could not be updated. It tries again as soon as you type.": "Die Vorschau konnte nicht aktualisiert werden. Sobald du weitertippst, wird es erneut versucht.",
+    "Loading the preview …": "Vorschau wird geladen …",
+    "Importing …": "Wird importiert …",
+    "The import failed. Please try again.": "Der Import ist fehlgeschlagen. Bitte erneut versuchen.",
+    "The file is too large. Maximum size: :size MB": "Die Datei ist zu groß. Maximale Größe: :size MB"
 }

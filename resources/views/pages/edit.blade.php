@@ -42,6 +42,8 @@
              data-placeholder="{{ __('Start writing … Markdown shortcuts like # or - work.') }}"
              data-label-rich="{{ __('Editor') }}" data-label-source="{{ __('Markdown') }}"
              data-preview-url="{{ route('pages.preview') }}" data-preview-empty="{{ __('Nothing to preview yet.') }}"
+             data-preview-error="{{ __('The preview could not be updated. It tries again as soon as you type.') }}"
+             data-msg-open-error="{{ __('The editor could not be opened. Please reload the page and try again.') }}"
              data-slash-labels="{{ json_encode(\App\Modules\Pages\Support\EditorLabels::slash()) }}"
              data-placeholders="{{ json_encode(\App\Modules\Pages\Support\EditorLabels::placeholders()) }}">
             <div class="flex flex-wrap items-center gap-1 border-b border-slate-200 bg-slate-50 px-2 py-1" data-editor-toolbar hidden>
@@ -64,7 +66,7 @@
                           class="block min-h-[24rem] w-full border-0 px-4 py-3 font-mono text-sm touch:text-base focus:ring-0 focus:outline-none lg:w-1/2">{{ old('content', $page?->content) }}</textarea>
                 {{-- Live preview next to the Markdown source (filled by resources/js/editor.js) --}}
                 <section data-preview hidden aria-live="polite" aria-label="{{ __('Preview') }}"
-                         class="kb-prose prose prose-slate max-w-none border-t border-slate-200 bg-slate-50/50 px-4 py-3 lg:w-1/2 lg:border-l lg:border-t-0"></section>
+                         class="kb-prose prose prose-slate max-w-none border-t border-slate-200 bg-slate-50/50 px-4 py-3 lg:w-1/2 lg:border-l lg:border-t-0"><p data-preview-loading class="text-slate-500">{{ __('Loading the preview …') }}</p></section>
             </div>
         </div>
     </form>

@@ -618,5 +618,13 @@
     "Uploading … :percent %": "Caricamento … :percent %",
     "Upload progress": "Avanzamento del caricamento",
     "The upload failed. Please try again.": "Il caricamento non è riuscito. Riprova.",
-    "Together the files are too large. Please upload fewer at once.": "Insieme i file sono troppo grandi. Caricane meno alla volta."
+    "Together the files are too large. Please upload fewer at once.": "Insieme i file sono troppo grandi. Caricane meno alla volta.",
+    "The download is being prepared …": "Il download è in preparazione …",
+    "Opening the editor …": "Apertura dell’editor …",
+    "Moving the page …": "Spostamento della pagina …",
+    "The preview could not be updated. It tries again as soon as you type.": "Impossibile aggiornare l’anteprima. Verrà effettuato un nuovo tentativo non appena si continua a scrivere.",
+    "Loading the preview …": "Caricamento dell’anteprima …",
+    "Importing …": "Importazione …",
+    "The import failed. Please try again.": "L’importazione non è riuscita. Riprovare.",
+    "The file is too large. Maximum size: :size MB": "Il file è troppo grande. Dimensione massima: :size MB"
 }

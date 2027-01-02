@@ -7,7 +7,7 @@ import { initSearchableSelects } from './searchable-select'
 import { initCopyButtons } from './clipboard'
 import { initUnsavedGuard } from './unsaved'
 import { initUploads } from './upload'
-import { toast } from './toast'
+import { busyToast, toast } from './toast'
 
 window.Alpine = Alpine
 Alpine.start()
@@ -27,6 +27,12 @@ document.addEventListener('keydown', (event) => {
         event.preventDefault()
         field.focus()
     }
+})
+
+// Downloads leave the page as it is; an archive takes a moment to build.
+document.addEventListener('click', (event) => {
+    const link = event.target.closest?.('a[data-download]')
+    if (link) toast(link.dataset.download, { busy: true, seconds: 5 })
 })
 
 initPasskeys()
@@ -50,11 +56,14 @@ document.addEventListener('click', async (event) => {
     if (window.getSelection()?.toString()) return // selecting text to copy is not editing
     if (openingEditor) return
     openingEditor = true
+    const done = busyToast(article.dataset.msgOpening)
     try {
         const { startInlineEdit } = await import('./inline-editor')
         await startInlineEdit(article, event)
+        done()
     } catch (error) {
         console.warn('Inline editor could not start', error)
+        done()
         toast(article.dataset.msgOpenError, { error: true })
     } finally {
         openingEditor = false

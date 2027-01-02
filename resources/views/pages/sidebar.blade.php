@@ -1,6 +1,7 @@
 {{-- Page tree of the current space (Pages module). Menu entries come from the MenuRegistry. --}}
 <div class="pt-3" data-page-tree data-space-id="{{ $space->id }}"
      @if ($canReorder) data-place-url="{{ route('pages.place', '__PAGE__') }}" @endif
+     data-move-busy="{{ __('Moving the page …') }}"
      data-move-error="{{ __('The page could not be moved.') }}">
     <div class="mb-1 flex items-center justify-between px-2">
         <h2 class="text-xs font-medium text-slate-500">{{ __('Pages') }}</h2>
@@ -14,7 +15,7 @@
                     <div x-cloak x-show="open" @click.outside="open = false" role="menu"
                          class="absolute right-0 z-30 mt-1 w-64 rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
                         @foreach ($spaceMenu as $item)
-                            <a role="menuitem" href="{{ $item->urlFor($space->slug) }}" class="tap-row flex items-center gap-2 px-3 py-2 text-sm hover:bg-slate-50">
+                            <a role="menuitem" href="{{ $item->urlFor($space->slug) }}" class="tap-row flex items-center gap-2 px-3 py-2 text-sm hover:bg-slate-50" @if ($item->kind === \App\Core\Navigation\MenuItem::DOWNLOAD) data-download="{{ __('The download is being prepared …') }}" @endif>
                                 <x-kb-icon :name="$item->icon" class="size-4 text-slate-500" /> {{ __($item->label) }}
                             </a>
                         @endforeach
@@ -72,7 +73,7 @@
                         </form>
                         @break
                     @default
-                        <a role="menuitem" href="{{ $url }}" class="{{ $classes }}">
+                        <a role="menuitem" href="{{ $url }}" class="{{ $classes }}" @if ($item->kind === \App\Core\Navigation\MenuItem::DOWNLOAD) data-download="{{ __('The download is being prepared …') }}" @endif>
                             <x-kb-icon :name="$item->icon" class="size-4 text-slate-500" /> {{ __($item->label) }}
                         </a>
                 @endswitch

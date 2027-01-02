@@ -1,3 +1,4 @@
+import { busyButton } from './busy'
 import { fetchText } from './clipboard'
 import { confirmDialog } from './confirm-dialog'
 import { createRichEditor, markdownOf, slashLabelsFrom } from './tiptap'
@@ -27,6 +28,8 @@ export async function startInlineEdit(article, clickEvent) {
     const editor = createRichEditor(mount, { content: markdown, placeholder: d.placeholder || '', slashLabels: slashLabelsFrom(article) })
     let dirty = false
     let saving = false
+    const saveButton = bar.querySelector('[data-inline-save]')
+    const cancelButton = bar.querySelector('[data-inline-cancel]')
     const introduction = status.textContent
     const setStatus = (message, error = false) => {
         status.textContent = message
@@ -51,6 +54,7 @@ export async function startInlineEdit(article, clickEvent) {
     }
 
     const cancel = async () => {
+        if (saving) return
         if (dirty && !(await confirmDialog({ message: d.msgDiscard, action: d.labelDiscard, danger: true }))) return
         stop()
     }
@@ -60,13 +64,20 @@ export async function startInlineEdit(article, clickEvent) {
         if (!dirty) { stop(); return }
         saving = true
         setStatus(d.msgSaving)
+        const release = busyButton(saveButton, d.msgSaving)
+        saveButton.disabled = cancelButton.disabled = true
+        const unlock = () => {
+            release()
+            cancelButton.disabled = false
+            saving = false
+        }
         try {
             const result = await fetch(d.updateUrl, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': csrf },
                 body: JSON.stringify({ title: d.title, content: markdownOf(editor), labels: d.labels, version: Number(d.version) }),
             })
-            if (result.status === 409) { setStatus(d.msgConflict, true); saving = false; return }
+            if (result.status === 409) { setStatus(d.msgConflict, true); unlock(); return }
             if (!result.ok) throw new Error(`HTTP ${result.status}`)
             const { url } = await result.json()
             dirty = false
@@ -74,7 +85,7 @@ export async function startInlineEdit(article, clickEvent) {
         } catch (error) {
             console.warn(error)
             setStatus(d.msgError, true)
-            saving = false
+            unlock()
         }
     }
 
@@ -87,6 +98,6 @@ export async function startInlineEdit(article, clickEvent) {
 
     document.addEventListener('keydown', onKey)
     window.addEventListener('beforeunload', onLeave)
-    bar.querySelector('[data-inline-save]').onclick = save
-    bar.querySelector('[data-inline-cancel]').onclick = cancel
+    saveButton.onclick = save
+    cancelButton.onclick = cancel
 }

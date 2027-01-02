@@ -15,6 +15,9 @@ final readonly class MenuItem
 {
     public const LINK = 'link';
 
+    /** A link that downloads a file: the page stays, a message says that the download is coming. */
+    public const DOWNLOAD = 'download';
+
     public const POST = 'post';
 
     public const DELETE = 'delete';
@@ -26,7 +29,7 @@ final readonly class MenuItem
 
     /**
      * @param  string  $label  untranslated key
-     * @param  'link'|'post'|'delete'|'copy'|'copy-content'  $kind  copy = copy the URL, copy-content = copy the text the URL returns
+     * @param  'link'|'download'|'post'|'delete'|'copy'|'copy-content'  $kind  copy = copy the URL, copy-content = copy the text the URL returns
      * @param  Closure(int|string): string  $url  receives the subject id (or a placeholder)
      * @param  (Closure(User, object): bool)|null  $visible  receives the user and the context object
      * @param  string|null  $confirm  untranslated confirmation question
